@@ -45,14 +45,13 @@ class CultureVideoController
         $data = [
             'title' => trim((string)$request->input('title')),
             'description' => trim((string)$request->input('description')),
-            'video_url' => trim((string)$request->input('video_url')),
+            'video_url' => '',
             'display_order' => (int)$request->input('display_order', 0),
             'status' => in_array($request->input('status'), ['active', 'inactive'], true) ? $request->input('status') : 'active',
         ];
 
         if (!$validator->validate($data, [
             'title' => 'required|max:255',
-            'video_url' => 'required|url',
         ])) {
             if ($request->isAjax()) {
                 return Response::json(['error' => $validator->firstError()], 422);
@@ -61,6 +60,15 @@ class CultureVideoController
             return Response::redirect('/admin/culture-videos');
         }
 
+        $thumbUrl = trim((string)$request->input('thumbnail_url'));
+        if (!$request->hasFile('thumbnail') && $thumbUrl === '') {
+            $msg = 'Please upload an image file or provide a Cloudinary image URL.';
+            if ($request->isAjax()) {
+                return Response::json(['error' => $msg], 422);
+            }
+            flash('error', $msg, 'error');
+            return Response::redirect('/admin/culture-videos');
+        }
         if ($request->hasFile('thumbnail')) {
             try {
                 $data['thumbnail_url'] = $this->uploadService->upload($request->file('thumbnail'), 'culture-videos');
@@ -71,6 +79,16 @@ class CultureVideoController
                 flash('error', $e->getMessage(), 'error');
                 return Response::redirect('/admin/culture-videos');
             }
+        } elseif ($thumbUrl !== '') {
+            if (!filter_var($thumbUrl, FILTER_VALIDATE_URL)) {
+                $msg = 'Please enter a valid Cloudinary thumbnail URL.';
+                if ($request->isAjax()) {
+                    return Response::json(['error' => $msg], 422);
+                }
+                flash('error', $msg, 'error');
+                return Response::redirect('/admin/culture-videos');
+            }
+            $data['thumbnail_url'] = $thumbUrl;
         }
 
         $video = $this->repo->create($data);
@@ -99,14 +117,13 @@ class CultureVideoController
         $data = [
             'title' => trim((string)$request->input('title')),
             'description' => trim((string)$request->input('description')),
-            'video_url' => trim((string)$request->input('video_url')),
+            'video_url' => '',
             'display_order' => (int)$request->input('display_order', 0),
             'status' => in_array($request->input('status'), ['active', 'inactive'], true) ? $request->input('status') : 'active',
         ];
 
         if (!$validator->validate($data, [
             'title' => 'required|max:255',
-            'video_url' => 'required|url',
         ])) {
             if ($request->isAjax()) {
                 return Response::json(['error' => $validator->firstError()], 422);
@@ -115,6 +132,15 @@ class CultureVideoController
             return Response::redirect('/admin/culture-videos');
         }
 
+        $thumbUrl = trim((string)$request->input('thumbnail_url'));
+        if (!$request->hasFile('thumbnail') && $thumbUrl === '') {
+            $msg = 'Please upload an image file or provide a Cloudinary image URL.';
+            if ($request->isAjax()) {
+                return Response::json(['error' => $msg], 422);
+            }
+            flash('error', $msg, 'error');
+            return Response::redirect('/admin/culture-videos');
+        }
         if ($request->hasFile('thumbnail')) {
             try {
                 $data['thumbnail_url'] = $this->uploadService->replace($request->file('thumbnail'), 'culture-videos', $video['thumbnail_url']);
@@ -125,6 +151,16 @@ class CultureVideoController
                 flash('error', $e->getMessage(), 'error');
                 return Response::redirect('/admin/culture-videos');
             }
+        } elseif ($thumbUrl !== '') {
+            if (!filter_var($thumbUrl, FILTER_VALIDATE_URL)) {
+                $msg = 'Please enter a valid Cloudinary thumbnail URL.';
+                if ($request->isAjax()) {
+                    return Response::json(['error' => $msg], 422);
+                }
+                flash('error', $msg, 'error');
+                return Response::redirect('/admin/culture-videos');
+            }
+            $data['thumbnail_url'] = $thumbUrl;
         }
 
         $updated = $this->repo->update($id, $data);

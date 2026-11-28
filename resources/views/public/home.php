@@ -34,10 +34,10 @@ echo View::component('courses-grid', [
 // 6. 4 Pillars Highlights (After Courses)
 echo View::component('highlights');
 
-// Culture Videos Grid (Show top 3 on homepage)
+// Culture Collage (Show up to 15 on homepage)
 echo View::component('culture-videos-grid', [
     'cultureVideos' => $cultureVideos,
-    'limit' => 3,
+    'limit' => 15,
 ]);
 
 // Campus Gallery

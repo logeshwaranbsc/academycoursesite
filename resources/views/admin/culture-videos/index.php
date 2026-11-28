@@ -7,7 +7,7 @@ $lastPage = $pagination['last_page'] ?? 1;
 <div>
     <div class="flex items-center justify-between gap-4 flex-wrap" style="margin-bottom: 1.5rem;">
         <form method="GET" action="<?= base_url('admin/culture-videos') ?>" class="flex items-center gap-2">
-            <input type="text" name="search" placeholder="Search videos..." value="<?= e($search ?? '') ?>" class="form-input" style="width: 250px; padding: 0.4rem 0.75rem;">
+            <input type="text" name="search" placeholder="Search cultural items..." value="<?= e($search ?? '') ?>" class="form-input" style="width: 250px; padding: 0.4rem 0.75rem;">
             <button type="submit" class="btn-primary btn-sm">Search</button>
             <?php if (!empty($search)): ?>
                 <a href="<?= base_url('admin/culture-videos') ?>" class="btn-outline btn-sm">Clear</a>
@@ -15,7 +15,7 @@ $lastPage = $pagination['last_page'] ?? 1;
         </form>
 
         <button type="button" onclick="openModal('create-video-modal')" class="btn-secondary btn-sm">
-            + Add Culture Video
+            + Add Cultural Image
         </button>
     </div>
 
@@ -23,9 +23,8 @@ $lastPage = $pagination['last_page'] ?? 1;
         <table class="data-table">
             <thead>
                 <tr>
-                    <th style="width: 80px;">Thumbnail</th>
-                    <th>Video Title</th>
-                    <th>YouTube URL</th>
+                    <th style="width: 80px;">Image</th>
+                    <th>Title</th>
                     <th>Status</th>
                     <th style="text-align: right;">Actions</th>
                 </tr>
@@ -33,14 +32,14 @@ $lastPage = $pagination['last_page'] ?? 1;
             <tbody>
                 <?php if (!empty($items)): ?>
                     <?php foreach ($items as $item):
-                        $thumb = !empty($item['thumbnail_url']) ? upload_url($item['thumbnail_url']) : youtube_thumbnail($item['video_url']);
+                        $thumb = !empty($item['thumbnail_url']) ? upload_url($item['thumbnail_url']) : '';
                     ?>
                         <tr>
                             <td>
                                 <?php if (!empty($thumb)): ?>
-                                    <img src="<?= e($thumb) ?>" alt="Thumb" style="width: 70px; height: 40px; object-fit: cover; border-radius: 4px;">
+                                    <img src="<?= e($thumb) ?>" alt="<?= e($item['title']) ?>" style="width: 70px; height: 44px; object-fit: cover; border-radius: 4px;">
                                 <?php else: ?>
-                                    <div style="width: 70px; height: 40px; background: #000; color:#fff; display:flex; align-items:center; justify-content:center; border-radius:4px;">▶</div>
+                                    <div style="width: 70px; height: 44px; background: var(--color-navy); color:#fff; display:flex; align-items:center; justify-content:center; border-radius:4px; font-size:0.75rem;">No Image</div>
                                 <?php endif; ?>
                             </td>
                             <td>
@@ -48,11 +47,6 @@ $lastPage = $pagination['last_page'] ?? 1;
                                 <?php if (!empty($item['description'])): ?>
                                     <div style="font-size: 0.75rem; color: #6B7280;"><?= e(mb_strimwidth($item['description'], 0, 70, '...')) ?></div>
                                 <?php endif; ?>
-                            </td>
-                            <td>
-                                <a href="<?= e($item['video_url']) ?>" target="_blank" rel="noopener" style="color: var(--color-navy); font-size: 0.8125rem;">
-                                    Watch Video &rarr;
-                                </a>
                             </td>
                             <td>
                                 <button type="button" class="btn-toggle-status" data-url="<?= base_url('admin/culture-videos/' . $item['id'] . '/toggle') ?>" style="background: none; border: none; cursor: pointer; padding: 0;">
@@ -71,8 +65,8 @@ $lastPage = $pagination['last_page'] ?? 1;
                     <?php endforeach; ?>
                 <?php else: ?>
                     <tr>
-                        <td colspan="5" style="text-align: center; padding: 2.5rem; color: #6B7280;">
-                            No culture videos found. Click "+ Add Culture Video" to add one.
+                        <td colspan="4" style="text-align: center; padding: 2.5rem; color: #6B7280;">
+                            No cultural images found. Click "+ Add Cultural Image" to add one.
                         </td>
                     </tr>
                 <?php endif; ?>
@@ -99,7 +93,7 @@ $lastPage = $pagination['last_page'] ?? 1;
 <div id="create-video-modal" class="modal-backdrop">
     <div class="modal-box" style="padding: 2rem;">
         <div class="flex items-center justify-between" style="margin-bottom: 1.5rem;">
-            <h3 style="margin: 0; font-size: 1.25rem; color: var(--color-navy);">Add Culture Video</h3>
+            <h3 style="margin: 0; font-size: 1.25rem; color: var(--color-navy);">Add Cultural Image</h3>
             <button type="button" onclick="closeModal('create-video-modal')" style="background:none; border:none; font-size: 1.5rem; cursor:pointer;">&times;</button>
         </div>
 
@@ -107,24 +101,24 @@ $lastPage = $pagination['last_page'] ?? 1;
             <?= csrf_field() ?>
 
             <div style="margin-bottom: 1rem;">
-                <label class="form-label">Video Title <span style="color:red;">*</span></label>
+                <label class="form-label">Title <span style="color:red;">*</span></label>
                 <input type="text" name="title" class="form-input" placeholder="e.g. Annual Hackathon 2025 Highlights" required>
             </div>
 
             <div style="margin-bottom: 1rem;">
-                <label class="form-label">YouTube Video URL <span style="color:red;">*</span></label>
-                <input type="url" name="video_url" class="form-input" placeholder="https://www.youtube.com/watch?v=..." required>
+                <label class="form-label">Description (Optional)</label>
+                <textarea name="description" class="form-input" rows="2" placeholder="Brief summary"></textarea>
             </div>
 
             <div style="margin-bottom: 1rem;">
-                <label class="form-label">Description (Optional)</label>
-                <textarea name="description" class="form-input" rows="2" placeholder="Brief summary of the video"></textarea>
+                <label class="form-label">Upload Image File</label>
+                <input type="file" name="thumbnail" accept="image/*" class="form-input">
             </div>
 
             <div class="grid grid-cols-2 gap-4" style="margin-bottom: 1.5rem;">
                 <div>
-                    <label class="form-label">Custom Thumbnail (Optional)</label>
-                    <input type="file" name="thumbnail" accept="image/*" class="form-input">
+                    <label class="form-label">OR Cloudinary Image URL</label>
+                    <input type="url" name="thumbnail_url" class="form-input" placeholder="https://res.cloudinary.com/.../image.jpg">
                 </div>
                 <div>
                     <label class="form-label">Status</label>
@@ -137,7 +131,7 @@ $lastPage = $pagination['last_page'] ?? 1;
 
             <div class="flex items-center justify-end gap-3">
                 <button type="button" onclick="closeModal('create-video-modal')" class="btn-outline btn-sm">Cancel</button>
-                <button type="submit" class="btn-primary btn-sm">Save Video</button>
+                <button type="submit" class="btn-primary btn-sm">Save Image</button>
             </div>
         </form>
     </div>
@@ -147,7 +141,7 @@ $lastPage = $pagination['last_page'] ?? 1;
 <div id="edit-video-modal" class="modal-backdrop">
     <div class="modal-box" style="padding: 2rem;">
         <div class="flex items-center justify-between" style="margin-bottom: 1.5rem;">
-            <h3 style="margin: 0; font-size: 1.25rem; color: var(--color-navy);">Edit Culture Video</h3>
+            <h3 style="margin: 0; font-size: 1.25rem; color: var(--color-navy);">Edit Cultural Image</h3>
             <button type="button" onclick="closeModal('edit-video-modal')" style="background:none; border:none; font-size: 1.5rem; cursor:pointer;">&times;</button>
         </div>
 
@@ -155,24 +149,24 @@ $lastPage = $pagination['last_page'] ?? 1;
             <?= csrf_field() ?>
 
             <div style="margin-bottom: 1rem;">
-                <label class="form-label">Video Title <span style="color:red;">*</span></label>
+                <label class="form-label">Title <span style="color:red;">*</span></label>
                 <input type="text" id="edit-vid-title" name="title" class="form-input" required>
             </div>
 
             <div style="margin-bottom: 1rem;">
-                <label class="form-label">YouTube Video URL <span style="color:red;">*</span></label>
-                <input type="url" id="edit-vid-url" name="video_url" class="form-input" required>
+                <label class="form-label">Description (Optional)</label>
+                <textarea id="edit-vid-desc" name="description" class="form-input" rows="2"></textarea>
             </div>
 
             <div style="margin-bottom: 1rem;">
-                <label class="form-label">Description</label>
-                <textarea id="edit-vid-desc" name="description" class="form-input" rows="2"></textarea>
+                <label class="form-label">Replace Image — Upload File (Optional)</label>
+                <input type="file" name="thumbnail" accept="image/*" class="form-input">
             </div>
 
             <div class="grid grid-cols-2 gap-4" style="margin-bottom: 1.5rem;">
                 <div>
-                    <label class="form-label">Replace Thumbnail (Optional)</label>
-                    <input type="file" name="thumbnail" accept="image/*" class="form-input">
+                    <label class="form-label">OR Cloudinary Image URL</label>
+                    <input type="url" id="edit-vid-thumb-url" name="thumbnail_url" class="form-input" placeholder="https://res.cloudinary.com/.../image.jpg">
                 </div>
                 <div>
                     <label class="form-label">Status</label>
@@ -185,7 +179,7 @@ $lastPage = $pagination['last_page'] ?? 1;
 
             <div class="flex items-center justify-end gap-3">
                 <button type="button" onclick="closeModal('edit-video-modal')" class="btn-outline btn-sm">Cancel</button>
-                <button type="submit" class="btn-primary btn-sm">Update Video</button>
+                <button type="submit" class="btn-primary btn-sm">Update Image</button>
             </div>
         </form>
     </div>
@@ -197,9 +191,13 @@ function editVideo(item) {
     form.action = '<?= base_url("admin/culture-videos/") ?>' + item.id;
 
     document.getElementById('edit-vid-title').value = item.title || '';
-    document.getElementById('edit-vid-url').value = item.video_url || '';
     document.getElementById('edit-vid-desc').value = item.description || '';
     document.getElementById('edit-vid-status').value = item.status || 'active';
+
+    const thumbUrlInput = document.getElementById('edit-vid-thumb-url');
+    if (thumbUrlInput) {
+        thumbUrlInput.value = (item.thumbnail_url && /^https?:\/\//i.test(item.thumbnail_url)) ? item.thumbnail_url : '';
+    }
 
     openModal('edit-video-modal');
 }

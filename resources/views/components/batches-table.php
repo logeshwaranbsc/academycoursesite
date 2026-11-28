@@ -40,16 +40,16 @@ $batches = $upcomingBatches ?? [];
                                     <span style="font-weight: 500; color: #374151;"><?= e($b['batch_name']) ?></span>
                                 </td>
                                 <td>
-                                    <span style="color: #4B5563;">📅 <?= format_date($b['start_date']) ?></span>
+                                    <span style="color: #4B5563;"><?= format_date($b['start_date']) ?></span>
                                 </td>
                                 <td>
-                                    <span style="color: #4B5563;">⏰ <?= format_time($b['start_time']) ?></span>
+                                    <span style="color: #4B5563;"><?= format_time($b['start_time']) ?></span>
                                 </td>
                                 <td>
                                     <span class="badge-navy"><?= e($b['duration']) ?></span>
                                 </td>
                                 <td>
-                                    <span style="color: #4B5563;">📍 <?= e($b['location']) ?></span>
+                                    <span style="color: #4B5563;"><?= e($b['location']) ?></span>
                                 </td>
                                 <td>
                                     <?php if ($b['available_seats'] > 5): ?>

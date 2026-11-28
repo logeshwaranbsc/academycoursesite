@@ -62,8 +62,8 @@ if ($limit !== null) {
 
                             <!-- Meta Details -->
                             <div class="flex items-center justify-between" style="padding-top: 1rem; border-top: 1px solid var(--color-gray-200); font-size: 0.8125rem; color: #6B7280; margin-bottom: 1.25rem;">
-                                <span>⏱ Duration: <strong><?= e($course['duration']) ?></strong></span>
-                                <span>🎓 Placement Assistance</span>
+                                <span>Duration: <strong><?= e($course['duration']) ?></strong></span>
+                                <span>Placement Assistance</span>
                             </div>
 
                             <!-- Actions -->

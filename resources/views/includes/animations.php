@@ -189,7 +189,7 @@
         : (nextEl && nextEl.nextElementSibling && nextEl.nextElementSibling.tagName === 'P' ? nextEl.nextElementSibling : null);
       const rule = $('.section-divider, .section-divider-center, [class*="line"], [class*="divider"], [class*="underline"]', sec);
 
-      const tl = gsap.timeline({ scrollTrigger: { trigger: sec, start: 'top 78%', once: true }, defaults: { ease: 'power3.out' } });
+      const tl = gsap.timeline({ scrollTrigger: { trigger: sec, start: 'top 92%', once: true }, defaults: { ease: 'power3.out' } });
       if (eyebrow) tl.from(eyebrow, { y: 16, opacity: 0, duration: .7 }, 0);
       if (h2) { const w = splitWords(h2); if (w.length) tl.from(w, { yPercent: 110, duration: 1, stagger: .05 }, .05); }
       if (rule) tl.from(rule, { scaleX: 0, transformOrigin: '0 50%', duration: .9, ease: 'power2.inOut' }, .3);

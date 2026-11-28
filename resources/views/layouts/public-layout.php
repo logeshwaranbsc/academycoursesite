@@ -102,10 +102,10 @@ $currentPath = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
                     <span><strong style="color: #0f2347;">Address:</strong> <?= e($address) ?></span>
                 <?php endif; ?>
                 <?php if (!empty($phone)): ?>
-                    <a href="tel:<?= e($phone) ?>">📞 <?= e($phone) ?></a>
+                    <a href="tel:<?= e($phone) ?>">Phone: <?= e($phone) ?></a>
                 <?php endif; ?>
                 <?php if (!empty($email)): ?>
-                    <a href="mailto:<?= e($email) ?>">✉ <?= e($email) ?></a>
+                    <a href="mailto:<?= e($email) ?>">Email: <?= e($email) ?></a>
                 <?php endif; ?>
             </div>
         </div>
@@ -180,24 +180,32 @@ $currentPath = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
                     <h4 style="color: #fff; font-size: 1rem; font-weight: 700; margin-bottom: 1.25rem;">Contact Us</h4>
                     <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.75rem; font-size: 0.875rem; color: #9CA3AF;">
                         <li class="flex items-start gap-2.5">
-                            <span style="color: var(--color-gold);">📍</span>
+                            <span style="color: var(--color-gold); display: inline-flex; margin-top: 2px;">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                            </span>
                             <span><?= e($address) ?></span>
                         </li>
                         <?php if (!empty($phone)): ?>
                             <li class="flex items-center gap-2.5">
-                                <span style="color: var(--color-gold);">📞</span>
+                                <span style="color: var(--color-gold); display: inline-flex;">
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                                </span>
                                 <a href="tel:<?= e($phone) ?>" class="hover:text-white"><?= e($phone) ?></a>
                             </li>
                         <?php endif; ?>
                         <?php if (!empty($email)): ?>
                             <li class="flex items-center gap-2.5">
-                                <span style="color: var(--color-gold);">✉</span>
+                                <span style="color: var(--color-gold); display: inline-flex;">
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                                </span>
                                 <a href="mailto:<?= e($email) ?>" class="hover:text-white"><?= e($email) ?></a>
                             </li>
                         <?php endif; ?>
                         <?php if (!empty($settings['whatsapp'])): ?>
                             <li class="flex items-center gap-2.5">
-                                <span style="color: var(--color-gold);">💬</span>
+                                <span style="color: var(--color-gold); display: inline-flex;">
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+                                </span>
                                 <a href="https://wa.me/<?= preg_replace('/\D/', '', $settings['whatsapp']) ?>" target="_blank" rel="noopener" class="hover:text-white">WhatsApp Counselling</a>
                             </li>
                         <?php endif; ?>
