@@ -45,7 +45,7 @@ class SuccessStoryController
         $data = [
             'title' => trim((string)$request->input('title')),
             'student_name' => trim((string)$request->input('student_name')),
-            'description' => trim((string)$request->input('description')),
+            'description' => trim((string)$request->input('description')) ?: trim((string)$request->input('title')),
             'video_url' => trim((string)$request->input('video_url')),
             'display_order' => (int)$request->input('display_order', 0),
             'status' => in_array($request->input('status'), ['active', 'inactive'], true) ? $request->input('status') : 'active',
@@ -54,8 +54,7 @@ class SuccessStoryController
         if (!$validator->validate($data, [
             'title' => 'required|max:255',
             'student_name' => 'required|max:255',
-            'description' => 'required',
-            'video_url' => 'url',
+            'video_url' => 'required|url',
         ])) {
             if ($request->isAjax()) {
                 return Response::json(['error' => $validator->firstError()], 422);
@@ -102,7 +101,7 @@ class SuccessStoryController
         $data = [
             'title' => trim((string)$request->input('title')),
             'student_name' => trim((string)$request->input('student_name')),
-            'description' => trim((string)$request->input('description')),
+            'description' => trim((string)$request->input('description')) ?: trim((string)$request->input('title')),
             'video_url' => trim((string)$request->input('video_url')),
             'display_order' => (int)$request->input('display_order', 0),
             'status' => in_array($request->input('status'), ['active', 'inactive'], true) ? $request->input('status') : 'active',
@@ -111,8 +110,7 @@ class SuccessStoryController
         if (!$validator->validate($data, [
             'title' => 'required|max:255',
             'student_name' => 'required|max:255',
-            'description' => 'required',
-            'video_url' => 'url',
+            'video_url' => 'required|url',
         ])) {
             if ($request->isAjax()) {
                 return Response::json(['error' => $validator->firstError()], 422);

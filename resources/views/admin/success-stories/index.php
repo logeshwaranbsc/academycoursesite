@@ -119,18 +119,18 @@ $lastPage = $pagination['last_page'] ?? 1;
             </div>
 
             <div style="margin-bottom: 1rem;">
-                <label class="form-label">Story Narrative <span style="color:red;">*</span></label>
-                <textarea name="description" class="form-input" rows="4" placeholder="Detail their journey, challenge, effort, and successful transformation..." required></textarea>
+                <label class="form-label">Story Narrative (Optional)</label>
+                <textarea name="description" class="form-input" rows="3" placeholder="Optional short note about the student's journey..."></textarea>
             </div>
 
             <div style="margin-bottom: 1rem;">
-                <label class="form-label">Video URL (Optional, YouTube/Vimeo)</label>
-                <input type="url" name="video_url" class="form-input" placeholder="https://www.youtube.com/watch?v=...">
+                <label class="form-label">Cloudinary Video URL <span style="color:red;">*</span></label>
+                <input type="url" name="video_url" class="form-input" placeholder="https://res.cloudinary.com/.../video/upload/.../story.mp4" required>
             </div>
 
             <div class="grid grid-cols-2 gap-4" style="margin-bottom: 1.5rem;">
                 <div>
-                    <label class="form-label">Student Photo / Thumbnail</label>
+                    <label class="form-label">Video Thumbnail Image</label>
                     <input type="file" name="image" accept="image/*" class="form-input">
                 </div>
                 <div>
@@ -172,18 +172,18 @@ $lastPage = $pagination['last_page'] ?? 1;
             </div>
 
             <div style="margin-bottom: 1rem;">
-                <label class="form-label">Story Narrative <span style="color:red;">*</span></label>
-                <textarea id="edit-story-description" name="description" class="form-input" rows="4" required></textarea>
+                <label class="form-label">Story Narrative (Optional)</label>
+                <textarea id="edit-story-description" name="description" class="form-input" rows="3"></textarea>
             </div>
 
             <div style="margin-bottom: 1rem;">
-                <label class="form-label">Video URL (Optional)</label>
-                <input type="url" id="edit-story-video" name="video_url" class="form-input">
+                <label class="form-label">Cloudinary Video URL <span style="color:red;">*</span></label>
+                <input type="url" id="edit-story-video" name="video_url" class="form-input" placeholder="https://res.cloudinary.com/.../video/upload/.../story.mp4" required>
             </div>
 
             <div class="grid grid-cols-2 gap-4" style="margin-bottom: 1.5rem;">
                 <div>
-                    <label class="form-label">Replace Photo (Optional)</label>
+                    <label class="form-label">Replace Thumbnail Image (Optional)</label>
                     <input type="file" name="image" accept="image/*" class="form-input">
                 </div>
                 <div>

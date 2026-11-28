@@ -11,10 +11,10 @@ echo View::component('placements-grid', [
     'showAllLink' => true,
 ]);
 
-// 3. Success Stories (4-column vertical reel/story cards)
+// 3. Success Stories (5-per-row vertical reel video carousel)
 echo View::component('success-stories-grid', [
     'successStories' => $successStories,
-    'limit' => 4,
+    'limit' => 15,
     'showAllLink' => true,
 ]);
 
