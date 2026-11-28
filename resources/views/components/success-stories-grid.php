@@ -106,6 +106,7 @@ $useCarousel = !empty($showAllLink);
         background-color: #04002e;
         box-shadow: 0 8px 20px rgba(7, 0, 73, 0.10);
         cursor: pointer;
+        transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.35s ease;
     }
     .story-reel-card video,
     .story-reel-card img {
@@ -113,6 +114,32 @@ $useCarousel = !empty($showAllLink);
         height: 100%;
         object-fit: cover;
         display: block;
+        transition: transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+    .story-play-circle {
+        transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.3s ease;
+    }
+    @media (hover: hover) {
+        .story-reel-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 18px 34px rgba(7, 0, 73, 0.22);
+        }
+        .story-reel-card:hover img,
+        .story-reel-card:not(.is-playing):hover video {
+            transform: scale(1.04);
+        }
+        .story-reel-card:hover .story-play-circle {
+            transform: scale(1.1);
+            box-shadow: 0 10px 26px rgba(7, 0, 73, 0.35);
+        }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .story-reel-card,
+        .story-reel-card video,
+        .story-reel-card img,
+        .story-play-circle {
+            transition: none !important;
+        }
     }
     .story-play-overlay {
         position: absolute;
