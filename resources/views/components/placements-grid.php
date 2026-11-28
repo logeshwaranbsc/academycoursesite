@@ -11,8 +11,8 @@ $useMarquee = !empty($showAllLink);
     .placements-grid-bg {
         background-color: #ffffff;
         background-image:
-            linear-gradient(to right, rgba(16, 36, 62, 0.04) 1px, transparent 1px),
-            linear-gradient(to bottom, rgba(16, 36, 62, 0.04) 1px, transparent 1px);
+            linear-gradient(to right, rgba(7, 0, 73, 0.04) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(7, 0, 73, 0.04) 1px, transparent 1px);
         background-size: 44px 44px;
     }
     .placement-marquee-wrap {
@@ -56,7 +56,7 @@ $useMarquee = !empty($showAllLink);
         display: flex;
         flex-direction: column;
         align-items: center;
-        box-shadow: 0 8px 24px rgba(16, 36, 62, 0.05);
+        box-shadow: 0 8px 24px rgba(7, 0, 73, 0.05);
         position: relative;
         overflow: hidden;
         transition: transform 0.3s ease, box-shadow 0.3s ease;
@@ -83,7 +83,7 @@ $useMarquee = !empty($showAllLink);
     }
     .placement-showcase-card:hover {
         transform: translateY(-4px);
-        box-shadow: 0 16px 32px rgba(16, 36, 62, 0.1);
+        box-shadow: 0 16px 32px rgba(7, 0, 73, 0.1);
     }
     .placement-stage {
         position: relative;
@@ -134,7 +134,7 @@ $useMarquee = !empty($showAllLink);
         height: 190px;
         border-radius: 14px 14px 10px 10px;
         overflow: hidden;
-        box-shadow: 0 10px 25px rgba(16, 36, 62, 0.14);
+        box-shadow: 0 10px 25px rgba(7, 0, 73, 0.14);
         background-color: var(--color-navy);
     }
     .placement-photo img {

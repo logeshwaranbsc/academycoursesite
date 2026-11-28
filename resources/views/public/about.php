@@ -44,21 +44,27 @@ use App\Core\View;
                 </h3>
                 <div class="flex flex-col gap-5">
                     <div class="flex items-start gap-4">
-                        <span style="font-size: 1.5rem;">🎯</span>
+                        <span style="width: 2.25rem; height: 2.25rem; border-radius: 8px; background: rgba(7, 0, 73, 0.08); color: var(--color-navy); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                        </span>
                         <div>
                             <strong style="color: var(--color-navy); font-size: 1rem;">100% Practical Orientation</strong>
                             <p style="font-size: 0.875rem; color: #6B7280; margin: 0.25rem 0 0;">Zero redundant theory. More than 80% of student hours are spent writing and refining real code.</p>
                         </div>
                     </div>
                     <div class="flex items-start gap-4">
-                        <span style="font-size: 1.5rem;">🤝</span>
+                        <span style="width: 2.25rem; height: 2.25rem; border-radius: 8px; background: rgba(212, 167, 44, 0.14); color: var(--color-gold-dark); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                        </span>
                         <div>
                             <strong style="color: var(--color-navy); font-size: 1rem;">Dedicated Career Mentorship</strong>
                             <p style="font-size: 0.875rem; color: #6B7280; margin: 0.25rem 0 0;">Personal coaching from industry professionals helping you craft standout portfolios and ace interviews.</p>
                         </div>
                     </div>
                     <div class="flex items-start gap-4">
-                        <span style="font-size: 1.5rem;">🚀</span>
+                        <span style="width: 2.25rem; height: 2.25rem; border-radius: 8px; background: rgba(7, 0, 73, 0.08); color: var(--color-navy); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+                        </span>
                         <div>
                             <strong style="color: var(--color-navy); font-size: 1rem;">Direct Corporate Placement Network</strong>
                             <p style="font-size: 0.875rem; color: #6B7280; margin: 0.25rem 0 0;">Over 120+ hiring partner companies regularly recruit fresh talent directly from our graduating batches.</p>

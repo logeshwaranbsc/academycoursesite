@@ -12,7 +12,7 @@ $currentPath = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#10243E">
+    <meta name="theme-color" content="#070049">
     <meta name="csrf-token" content="<?= e(csrf_token()) ?>">
 
     <title><?= e($title ?? "{$academyName} — Build Your Career With Confidence") ?></title>
@@ -39,10 +39,10 @@ $currentPath = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
                 <?php if (!empty($logoUrl)): ?>
                     <img src="<?= upload_url($logoUrl) ?>" alt="<?= e($academyName) ?>" style="height: 2.25rem; width: auto; object-fit: contain;">
                 <?php else: ?>
-                    <div style="width: 2rem; height: 2rem; background-color: #0f2347; color: #fff; font-weight: bold; font-size: 1rem; display: flex; align-items: center; justify-content: center; border-radius: 9999px;">
+                    <div style="width: 2rem; height: 2rem; background-color: #070049; color: #fff; font-weight: bold; font-size: 1rem; display: flex; align-items: center; justify-content: center; border-radius: 9999px;">
                         <?= e(mb_substr($academyName, 0, 1)) ?>
                     </div>
-                    <span style="font-family: var(--font-heading); font-size: 1.05rem; font-weight: 700; color: #0f2347; letter-spacing: -0.01em;">
+                    <span style="font-family: var(--font-heading); font-size: 1.05rem; font-weight: 700; color: #070049; letter-spacing: -0.01em;">
                         <?= e($academyName) ?>
                     </span>
                 <?php endif; ?>
@@ -99,7 +99,7 @@ $currentPath = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
             </div>
             <div class="pill-mobile-meta">
                 <?php if (!empty($address)): ?>
-                    <span><strong style="color: #0f2347;">Address:</strong> <?= e($address) ?></span>
+                    <span><strong style="color: #070049;">Address:</strong> <?= e($address) ?></span>
                 <?php endif; ?>
                 <?php if (!empty($phone)): ?>
                     <a href="tel:<?= e($phone) ?>">Phone: <?= e($phone) ?></a>

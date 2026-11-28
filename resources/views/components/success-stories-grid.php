@@ -52,7 +52,7 @@ $useCarousel = !empty($showAllLink);
         background: #ffffff;
         color: var(--color-navy);
         border: 1px solid #E5E7EB;
-        box-shadow: 0 6px 18px rgba(16, 36, 62, 0.16);
+        box-shadow: 0 6px 18px rgba(7, 0, 73, 0.16);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -103,8 +103,8 @@ $useCarousel = !empty($showAllLink);
         max-height: 360px;
         border-radius: 14px;
         overflow: hidden;
-        background-color: #0a1828;
-        box-shadow: 0 8px 20px rgba(16, 36, 62, 0.10);
+        background-color: #04002e;
+        box-shadow: 0 8px 20px rgba(7, 0, 73, 0.10);
         cursor: pointer;
     }
     .story-reel-card video,

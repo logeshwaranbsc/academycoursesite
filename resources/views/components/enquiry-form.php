@@ -42,7 +42,7 @@ $selectedCourse = $defaultCourse ?? ($_GET['course'] ?? old('course', ''));
         border-radius: 10px;
         padding: 0.72rem 0.95rem;
         font-size: 0.9375rem;
-        color: #0f2347;
+        color: #070049;
         transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
     }
     .enquiry-modern-card .form-input:focus {

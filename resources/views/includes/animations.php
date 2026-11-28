@@ -19,7 +19,7 @@
     transform-origin: 0 50%; transform: scaleX(0); z-index: 9999; pointer-events: none;
   }
   #dt-preloader {
-    position: fixed; inset: 0; z-index: 10000; background: #0f1f3d;
+    position: fixed; inset: 0; z-index: 10000; background: #070049;
     display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 18px;
   }
   #dt-preloader .dt-pre-logo {
@@ -45,7 +45,7 @@
 
   header.dt-header-hidden { transform: translateY(calc(-100% - 20px)); }
   header { transition: transform .5s cubic-bezier(.2,.7,.2,1), box-shadow .4s ease, background-color .4s ease; }
-  header.dt-header-scrolled { box-shadow: 0 8px 30px rgba(15,31,61,.12); }
+  header.dt-header-scrolled { box-shadow: 0 8px 30px rgba(7,0,73,.12); }
 
   .dt-shine { position: relative; overflow: hidden; }
   .dt-shine::after {
@@ -228,7 +228,7 @@
           const px = (e.clientX - r.left) / r.width - .5, py = (e.clientY - r.top) / r.height - .5;
           gsap.set(card, { transformPerspective: 900 });
           ry(px * 8); rx(-py * 8); ty(-8);
-          card.style.boxShadow = '0 24px 50px -12px rgba(15,31,61,.25)';
+          card.style.boxShadow = '0 24px 50px -12px rgba(7,0,73,.25)';
         });
         card.addEventListener('mouseleave', () => { rx(0); ry(0); ty(0); card.style.boxShadow = ''; });
       });
