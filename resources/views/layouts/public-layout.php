@@ -31,97 +31,82 @@ $currentPath = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
 </head>
 <body class="bg-white">
 
-    <!-- Top Announcement Bar -->
-    <div style="background-color: var(--color-navy); border-bottom: 1px solid rgba(255,255,255,0.1);" class="hidden lg:block">
-        <div class="container-main flex items-center justify-between" style="padding-top: 0.5rem; padding-bottom: 0.5rem;">
-            <p style="font-size: 0.75rem; color: #D1D5DB; margin: 0;">
-                <span style="color: var(--color-gold); font-weight: 600;">Address:</span> <?= e($address) ?>
-            </p>
-            <div class="flex items-center gap-6">
-                <?php if (!empty($email)): ?>
-                    <a href="mailto:<?= e($email) ?>" style="font-size: 0.75rem; color: #D1D5DB; display: flex; align-items: center; gap: 0.35rem;" class="hover:text-white">
-                        <span>✉</span> <?= e($email) ?>
-                    </a>
-                <?php endif; ?>
-                <?php if (!empty($phone)): ?>
-                    <a href="tel:<?= e($phone) ?>" style="font-size: 0.75rem; color: #D1D5DB; display: flex; align-items: center; gap: 0.35rem;" class="hover:text-white">
-                        <span>📞</span> <?= e($phone) ?>
-                    </a>
-                <?php endif; ?>
-            </div>
-        </div>
-    </div>
-
-    <!-- Main Navigation Bar -->
-    <header style="position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.98); backdrop-filter: blur(8px); border-bottom: 1px solid var(--color-gray-200); transition: all 0.3s ease;">
-        <nav class="container-main flex items-center justify-between" style="height: 4.5rem;">
+    <!-- Floating Glass Pill Navbar -->
+    <header class="pill-navbar" id="main-navbar">
+        <nav class="pill-nav-inner" aria-label="Main navigation">
             <!-- Brand / Logo -->
-            <a href="<?= base_url() ?>" class="flex items-center gap-3">
+            <a href="<?= base_url() ?>" class="pill-brand">
                 <?php if (!empty($logoUrl)): ?>
-                    <img src="<?= upload_url($logoUrl) ?>" alt="<?= e($academyName) ?>" style="height: 2.5rem; width: auto; object-fit: contain;">
+                    <img src="<?= upload_url($logoUrl) ?>" alt="<?= e($academyName) ?>" style="height: 2.25rem; width: auto; object-fit: contain;">
                 <?php else: ?>
-                    <div class="flex items-center gap-2.5">
-                        <div style="width: 2.25rem; height: 2.25rem; background-color: var(--color-navy); color: #fff; font-weight: bold; font-size: 1.125rem; display: flex; align-items: center; justify-content: center; border-radius: 4px;">
-                            <?= e(mb_substr($academyName, 0, 1)) ?>
-                        </div>
-                        <span style="font-family: var(--font-heading); font-size: 1.25rem; font-weight: 700; color: var(--color-navy); letter-spacing: -0.01em;">
-                            <?= e($academyName) ?>
-                        </span>
+                    <div style="width: 2rem; height: 2rem; background-color: #0f2347; color: #fff; font-weight: bold; font-size: 1rem; display: flex; align-items: center; justify-content: center; border-radius: 9999px;">
+                        <?= e(mb_substr($academyName, 0, 1)) ?>
                     </div>
+                    <span style="font-family: var(--font-heading); font-size: 1.05rem; font-weight: 700; color: #0f2347; letter-spacing: -0.01em;">
+                        <?= e($academyName) ?>
+                    </span>
                 <?php endif; ?>
             </a>
 
-            <!-- Desktop Navigation Links -->
-            <div class="hidden lg:flex items-center gap-1">
-                <?php
-                $links = [
-                    '/' => 'Home',
-                    '/about' => 'About',
-                    '/courses' => 'Courses',
-                    '/placements' => 'Placements',
-                    '/success-stories' => 'Success Stories',
-                    '/gallery' => 'Gallery',
-                    '/contact' => 'Contact',
-                ];
-                foreach ($links as $href => $label):
+            <!-- Centered Navigation Links -->
+            <?php
+            $links = [
+                '/' => ['label' => 'Home', 'section' => 'hero'],
+                '/about' => ['label' => 'About', 'section' => 'highlights'],
+                '/courses' => ['label' => 'Courses', 'section' => 'courses'],
+                '/placements' => ['label' => 'Placements', 'section' => 'placements'],
+                '/success-stories' => ['label' => 'Success Stories', 'section' => 'success-stories'],
+                '/gallery' => ['label' => 'Gallery', 'section' => 'gallery'],
+                '/contact' => ['label' => 'Contact', 'section' => 'enquiry'],
+            ];
+            ?>
+            <div class="pill-nav-links">
+                <?php foreach ($links as $href => $item):
                     $isActive = ($href === '/' && $currentPath === '/') || ($href !== '/' && str_starts_with($currentPath, $href));
                 ?>
                     <a href="<?= base_url(ltrim($href, '/')) ?>"
-                       style="padding: 0.5rem 0.85rem; font-size: 0.875rem; font-weight: 600; color: <?= $isActive ? 'var(--color-gold)' : 'var(--color-charcoal)' ?>;"
-                       class="hover:text-[var(--color-navy)]">
-                        <?= e($label) ?>
+                       data-section="<?= e($item['section']) ?>"
+                       class="pill-nav-link <?= $isActive ? 'is-active' : '' ?>">
+                        <?= e($item['label']) ?>
                     </a>
                 <?php endforeach; ?>
             </div>
 
-            <!-- Header CTA & Mobile Button -->
-            <div class="flex items-center gap-4">
-                <a href="<?= base_url('contact') ?>" class="btn-secondary hidden sm:inline-flex btn-sm">
+            <!-- Right CTA & Mobile Hamburger -->
+            <div class="pill-nav-actions">
+                <a href="<?= base_url('contact') ?>" class="pill-enquire-btn">
                     Enquire Now
                 </a>
 
-                <button id="mobile-menu-btn" class="lg:hidden p-2 text-gray-700 hover:text-gray-900 focus:outline-none" aria-label="Toggle menu" aria-expanded="false" style="background: none; border: none; font-size: 1.5rem; cursor: pointer;">
+                <button id="mobile-menu-btn" type="button" class="pill-hamburger" aria-label="Toggle menu" aria-expanded="false">
                     ☰
                 </button>
             </div>
         </nav>
 
-        <!-- Mobile Navigation Menu Dropdown -->
-        <div id="mobile-menu" class="hidden lg:hidden" style="border-top: 1px solid var(--color-gray-200); background: #fff; padding: 1rem 1.25rem;">
-            <div class="flex flex-col gap-2">
-                <?php foreach ($links as $href => $label):
+        <!-- Mobile Dropdown Card Below Pill -->
+        <div id="mobile-menu" class="pill-mobile-dropdown">
+            <div class="pill-mobile-links">
+                <?php foreach ($links as $href => $item):
                     $isActive = ($href === '/' && $currentPath === '/') || ($href !== '/' && str_starts_with($currentPath, $href));
                 ?>
                     <a href="<?= base_url(ltrim($href, '/')) ?>"
-                       style="padding: 0.6rem 0.75rem; font-size: 0.9375rem; font-weight: 600; border-radius: 4px; color: <?= $isActive ? 'var(--color-gold)' : 'var(--color-charcoal)' ?>; background: <?= $isActive ? 'rgba(200,155,60,0.08)' : 'transparent' ?>;">
-                        <?= e($label) ?>
+                       data-section="<?= e($item['section']) ?>"
+                       class="pill-nav-link <?= $isActive ? 'is-active' : '' ?>">
+                        <?= e($item['label']) ?>
                     </a>
                 <?php endforeach; ?>
-                <div style="padding-top: 0.75rem; margin-top: 0.5rem; border-top: 1px solid var(--color-gray-100);">
-                    <a href="<?= base_url('contact') ?>" class="btn-secondary w-full text-center" style="display: block; width: 100%;">
-                        Enquire Now
-                    </a>
-                </div>
+            </div>
+            <div class="pill-mobile-meta">
+                <?php if (!empty($address)): ?>
+                    <span><strong style="color: #0f2347;">Address:</strong> <?= e($address) ?></span>
+                <?php endif; ?>
+                <?php if (!empty($phone)): ?>
+                    <a href="tel:<?= e($phone) ?>">📞 <?= e($phone) ?></a>
+                <?php endif; ?>
+                <?php if (!empty($email)): ?>
+                    <a href="mailto:<?= e($email) ?>">✉ <?= e($email) ?></a>
+                <?php endif; ?>
             </div>
         </div>
     </header>

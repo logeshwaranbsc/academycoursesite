@@ -18,8 +18,9 @@ if ($limit !== null) {
                 </p>
             </div>
             <?php if (!empty($showAllLink)): ?>
-                <a href="<?= base_url('courses') ?>" class="btn-outline btn-sm flex-shrink-0">
-                    View All Courses &rarr;
+                <a href="<?= base_url('courses') ?>" class="btn-viewall flex-shrink-0">
+                    <span>View All Courses</span>
+                    <span class="btn-viewall-arrow" aria-hidden="true">&rarr;</span>
                 </a>
             <?php endif; ?>
         </div>

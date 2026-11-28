@@ -9,27 +9,51 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (mobileMenuBtn && mobileMenu) {
         mobileMenuBtn.addEventListener('click', () => {
-            const isOpen = mobileMenu.classList.contains('hidden');
-            if (isOpen) {
-                mobileMenu.classList.remove('hidden');
-                mobileMenuBtn.setAttribute('aria-expanded', 'true');
-            } else {
-                mobileMenu.classList.add('hidden');
-                mobileMenuBtn.setAttribute('aria-expanded', 'false');
-            }
+            const isOpen = mobileMenu.classList.toggle('is-open');
+            mobileMenuBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
         });
     }
 
-    // ── 2. Header Scroll Shadow ──
+    // ── 2. Header Scroll Compact & Section Scrollspy ──
     const header = document.querySelector('header');
     if (header) {
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 20) {
-                header.classList.add('scrolled', 'shadow-sm');
+        const updateHeaderScroll = () => {
+            if (window.scrollY > 40) {
+                header.classList.add('scrolled');
             } else {
-                header.classList.remove('scrolled', 'shadow-sm');
+                header.classList.remove('scrolled');
             }
-        }, { passive: true });
+        };
+        window.addEventListener('scroll', updateHeaderScroll, { passive: true });
+        updateHeaderScroll();
+    }
+
+    if (window.location.pathname === '/' && 'IntersectionObserver' in window) {
+        const navLinks = document.querySelectorAll('.pill-nav-link[data-section]');
+        const sectionMap = new Map();
+        const heroEl = document.querySelector('.hero-slider');
+        if (heroEl) sectionMap.set(heroEl, 'hero');
+        ['highlights', 'courses', 'placements', 'success-stories', 'gallery', 'enquiry'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) sectionMap.set(el, id);
+        });
+
+        const setActiveSection = (secName) => {
+            navLinks.forEach(link => {
+                link.classList.toggle('is-active', link.getAttribute('data-section') === secName);
+            });
+        };
+
+        const spyObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const secName = sectionMap.get(entry.target);
+                    if (secName) setActiveSection(secName);
+                }
+            });
+        }, { rootMargin: '-40% 0px -55% 0px' });
+
+        sectionMap.forEach((_, el) => spyObserver.observe(el));
     }
 
     // ── 3. Hero Banner Slider ──

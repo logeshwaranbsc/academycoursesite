@@ -50,6 +50,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 90px;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -1433,5 +1434,261 @@ textarea {
   .icon-box,
   .icon-pulse-ring {
     animation: none !important;
+  }
+}
+
+/* =============================================================================
+   Floating Glass Pill Navbar & View All Pill Buttons
+   ============================================================================= */
+.pill-navbar {
+  position: fixed;
+  top: 12px;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  width: calc(100% - 24px);
+  max-width: 1100px;
+  z-index: 60;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 8px 30px rgba(15, 35, 71, 0.18);
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+.pill-nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.55rem 0.7rem 0.55rem 1.25rem;
+  transition: padding 0.25s ease;
+}
+
+.pill-navbar.scrolled .pill-nav-inner {
+  padding: 0.35rem 0.6rem 0.35rem 1.15rem;
+}
+
+.pill-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-shrink: 0;
+  text-decoration: none;
+}
+
+.pill-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.pill-nav-link {
+  padding: 0.5rem 0.95rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #0f2347;
+  border-radius: 9999px;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background-color 0.22s ease, color 0.22s ease;
+}
+
+.pill-nav-link:hover {
+  background-color: rgba(15, 35, 71, 0.08);
+  color: #0f2347;
+}
+
+.pill-nav-link.is-active {
+  background-color: #0f2347;
+  color: #ffffff;
+}
+
+.pill-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.pill-enquire-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.55rem 1.2rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #ffffff;
+  background: linear-gradient(135deg, #d4a72c, #b8871b);
+  border-radius: 9999px;
+  box-shadow: 0 6px 18px rgba(212, 167, 44, 0.35);
+  white-space: nowrap;
+  text-decoration: none;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.pill-enquire-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(212, 167, 44, 0.48);
+  color: #ffffff;
+}
+
+.pill-hamburger {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(15, 35, 71, 0.15);
+  background: rgba(255, 255, 255, 0.85);
+  color: #0f2347;
+  font-size: 1.15rem;
+  cursor: pointer;
+}
+
+.pill-mobile-dropdown {
+  display: none;
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  right: 0;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(15, 35, 71, 0.1);
+  border-radius: 20px;
+  padding: 1rem;
+  box-shadow: 0 16px 40px rgba(15, 35, 71, 0.2);
+}
+
+.pill-mobile-dropdown.is-open {
+  display: block;
+}
+
+.pill-mobile-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.pill-mobile-links .pill-nav-link {
+  display: block;
+  padding: 0.65rem 1rem;
+}
+
+.pill-mobile-meta {
+  margin-top: 0.85rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(15, 35, 71, 0.1);
+  font-size: 0.78rem;
+  color: #4B5563;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+@media (max-width: 859px) {
+  .pill-nav-links {
+    display: none;
+  }
+  .pill-hamburger {
+    display: inline-flex;
+  }
+  .pill-nav-inner {
+    padding: 0.45rem 0.6rem 0.45rem 1rem;
+  }
+  .pill-enquire-btn {
+    padding: 0.48rem 0.95rem;
+    font-size: 0.8rem;
+  }
+}
+
+/* Clearance for fixed pill navbar */
+.hero-slider .container-main {
+  padding-top: 7.5rem !important;
+}
+
+main > div[style*="background-color: var(--color-navy)"] {
+  padding-top: 7.5rem !important;
+}
+
+/* Reusable View All / View More Pill Button */
+.btn-viewall {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.35rem 0.35rem 0.35rem 1.4rem;
+  border: 1.5px solid #0f2347;
+  border-radius: 9999px;
+  color: #0f2347;
+  font-weight: 600;
+  font-size: 0.875rem;
+  line-height: 1;
+  text-decoration: none;
+  background: transparent;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+  transition: color 0.4s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.btn-viewall::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: #0f2347;
+  transform: translateX(-101%);
+  transition: transform 0.4s cubic-bezier(0.65, 0, 0.35, 1);
+  z-index: -1;
+  border-radius: inherit;
+}
+
+.btn-viewall:hover {
+  color: #ffffff;
+}
+
+.btn-viewall:hover::before {
+  transform: translateX(0);
+}
+
+.btn-viewall-arrow {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 9999px;
+  background-color: #d4a72c;
+  color: #0f2347;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  transition: transform 0.4s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.btn-viewall:hover .btn-viewall-arrow {
+  transform: rotate(-45deg);
+}
+
+.pill-nav-link:focus-visible,
+.pill-enquire-btn:focus-visible,
+.pill-hamburger:focus-visible,
+.btn-viewall:focus-visible {
+  outline: 2px solid #d4a72c;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pill-navbar,
+  .pill-nav-inner,
+  .pill-nav-link,
+  .pill-enquire-btn,
+  .btn-viewall,
+  .btn-viewall::before,
+  .btn-viewall-arrow {
+    transition: none !important;
   }
 }

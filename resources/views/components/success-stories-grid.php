@@ -237,8 +237,9 @@ $useCarousel = !empty($showAllLink);
 
             <?php if (!empty($showAllLink)): ?>
                 <div style="text-align: center; margin-top: 2.25rem;">
-                    <a href="<?= base_url('success-stories') ?>" class="btn-outline btn-sm">
-                        View All Stories &rarr;
+                    <a href="<?= base_url('success-stories') ?>" class="btn-viewall">
+                        <span>View All Stories</span>
+                        <span class="btn-viewall-arrow" aria-hidden="true">&rarr;</span>
                     </a>
                 </div>
             <?php endif; ?>

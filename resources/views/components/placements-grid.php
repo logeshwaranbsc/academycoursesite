@@ -221,8 +221,9 @@ $useMarquee = !empty($showAllLink);
 
             <?php if (!empty($showAllLink)): ?>
                 <div style="text-align: center; margin-top: 2rem;">
-                    <a href="<?= base_url('placements') ?>" class="btn-outline btn-sm">
-                        View More Placements &rarr;
+                    <a href="<?= base_url('placements') ?>" class="btn-viewall">
+                        <span>View More Placements</span>
+                        <span class="btn-viewall-arrow" aria-hidden="true">&rarr;</span>
                     </a>
                 </div>
             <?php endif; ?>

@@ -38,7 +38,7 @@
   .dt-img-zoom img { transition: transform .9s cubic-bezier(.2,.7,.2,1); }
   .dt-img-zoom:hover img { transform: scale(1.08); }
 
-  header.dt-header-hidden { transform: translateY(-100%); }
+  header.dt-header-hidden { transform: translateY(calc(-100% - 20px)); }
   header { transition: transform .5s cubic-bezier(.2,.7,.2,1), box-shadow .4s ease, background-color .4s ease; }
   header.dt-header-scrolled { box-shadow: 0 8px 30px rgba(15,31,61,.12); }
 
