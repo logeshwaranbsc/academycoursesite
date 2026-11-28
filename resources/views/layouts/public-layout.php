@@ -27,7 +27,7 @@ $currentPath = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
     <link rel="icon" type="image/svg+xml" href="<?= asset('images/favicon.svg') ?>">
 
     <!-- Core Stylesheet -->
-    <link rel="stylesheet" href="<?= asset('css/style.css') ?>">
+    <link rel="stylesheet" href="<?= asset('css/style.css') ?>?v=<?= @filemtime(ROOT_PATH . '/public/assets/css/style.css') ?: '1' ?>">
 </head>
 <body class="bg-white">
 
@@ -233,7 +233,7 @@ $currentPath = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
     </footer>
 
     <!-- Scripts -->
-    <script src="<?= asset('js/main.js') ?>"></script>
+    <script src="<?= asset('js/main.js') ?>?v=<?= @filemtime(ROOT_PATH . '/public/assets/js/main.js') ?: '1' ?>"></script>
     <?php include __DIR__ . '/../includes/animations.php'; ?>
 </body>
 </html>

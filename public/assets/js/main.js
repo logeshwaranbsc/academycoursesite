@@ -6,12 +6,41 @@ document.addEventListener('DOMContentLoaded', () => {
     // ── 1. Mobile Menu Toggle ──
     const mobileMenuBtn = document.getElementById('mobile-menu-btn');
     const mobileMenu = document.getElementById('mobile-menu');
+    const mainNavbar = document.getElementById('main-navbar');
 
     if (mobileMenuBtn && mobileMenu) {
-        mobileMenuBtn.addEventListener('click', () => {
-            const isOpen = mobileMenu.classList.toggle('is-open');
-            mobileMenuBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        const setMenuOpen = (open) => {
+            mobileMenu.classList.toggle('is-open', open);
+            mobileMenuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+            mobileMenuBtn.innerHTML = open ? '&times;' : '&#9776;';
+        };
+
+        mobileMenuBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            setMenuOpen(!mobileMenu.classList.contains('is-open'));
         });
+
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => setMenuOpen(false));
+        });
+
+        document.addEventListener('click', (e) => {
+            if (mobileMenu.classList.contains('is-open') && mainNavbar && !mainNavbar.contains(e.target)) {
+                setMenuOpen(false);
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && mobileMenu.classList.contains('is-open')) {
+                setMenuOpen(false);
+            }
+        });
+
+        window.addEventListener('resize', () => {
+            if (window.innerWidth >= 860 && mobileMenu.classList.contains('is-open')) {
+                setMenuOpen(false);
+            }
+        }, { passive: true });
     }
 
     // ── 2. Header Scroll Compact & Section Scrollspy ──
