@@ -855,6 +855,10 @@ textarea {
   .lg\:justify-between {
     justify-content: space-between !important;
   }
+
+  .lg\:col-span-2 {
+    grid-column: span 2 / span 2 !important;
+  }
 }
 
 /* ── Toast Notifications ── */
