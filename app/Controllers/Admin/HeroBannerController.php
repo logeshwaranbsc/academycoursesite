@@ -64,34 +64,48 @@ class HeroBannerController
         }
 
         $file = $request->file('image');
-        if (!$file || ($file['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_NO_FILE) {
-            if ($request->isAjax()) {
-                return Response::json(['error' => 'A banner image file is required.'], 422);
-            }
-            flash('error', 'A banner image file is required.', 'error');
-            return Response::redirect('/admin/banners');
-        }
+        $mediaUrl = trim((string)$request->input('media_url'));
+        $hasFile = $file && ($file['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE;
 
-        if ($file['error'] !== UPLOAD_ERR_OK) {
-            $msg = match ($file['error']) {
-                UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE => 'The uploaded banner image exceeds the server upload limit.',
-                UPLOAD_ERR_PARTIAL => 'The uploaded banner image was only partially uploaded.',
-                default => 'An error occurred during image upload (Error Code: ' . $file['error'] . ').',
-            };
+        if ($hasFile) {
+            if ($file['error'] !== UPLOAD_ERR_OK) {
+                $msg = match ($file['error']) {
+                    UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE => 'The uploaded banner file exceeds the server upload limit.',
+                    UPLOAD_ERR_PARTIAL => 'The uploaded banner file was only partially uploaded.',
+                    default => 'An error occurred during file upload (Error Code: ' . $file['error'] . ').',
+                };
+                if ($request->isAjax()) {
+                    return Response::json(['error' => $msg], 422);
+                }
+                flash('error', $msg, 'error');
+                return Response::redirect('/admin/banners');
+            }
+
+            try {
+                $data['image_url'] = $this->uploadBannerMedia($file);
+            } catch (\Exception $e) {
+                if ($request->isAjax()) {
+                    return Response::json(['error' => $e->getMessage()], 422);
+                }
+                flash('error', $e->getMessage(), 'error');
+                return Response::redirect('/admin/banners');
+            }
+        } elseif ($mediaUrl !== '') {
+            if (!filter_var($mediaUrl, FILTER_VALIDATE_URL)) {
+                $msg = 'Please enter a valid Cloudinary / media URL.';
+                if ($request->isAjax()) {
+                    return Response::json(['error' => $msg], 422);
+                }
+                flash('error', $msg, 'error');
+                return Response::redirect('/admin/banners');
+            }
+            $data['image_url'] = $mediaUrl;
+        } else {
+            $msg = 'Please upload a banner image/video or provide a Cloudinary URL.';
             if ($request->isAjax()) {
                 return Response::json(['error' => $msg], 422);
             }
             flash('error', $msg, 'error');
-            return Response::redirect('/admin/banners');
-        }
-
-        try {
-            $data['image_url'] = $this->uploadService->upload($file, 'banners');
-        } catch (\Exception $e) {
-            if ($request->isAjax()) {
-                return Response::json(['error' => $e->getMessage()], 422);
-            }
-            flash('error', $e->getMessage(), 'error');
             return Response::redirect('/admin/banners');
         }
 
@@ -140,12 +154,13 @@ class HeroBannerController
         }
 
         $file = $request->file('image');
+        $mediaUrl = trim((string)$request->input('media_url'));
         if ($file && $file['error'] !== UPLOAD_ERR_NO_FILE) {
             if ($file['error'] !== UPLOAD_ERR_OK) {
                 $msg = match ($file['error']) {
-                    UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE => 'The uploaded banner image exceeds the server upload limit.',
-                    UPLOAD_ERR_PARTIAL => 'The uploaded banner image was only partially uploaded.',
-                    default => 'An error occurred during image upload (Error Code: ' . $file['error'] . ').',
+                    UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE => 'The uploaded banner file exceeds the server upload limit.',
+                    UPLOAD_ERR_PARTIAL => 'The uploaded banner file was only partially uploaded.',
+                    default => 'An error occurred during file upload (Error Code: ' . $file['error'] . ').',
                 };
                 if ($request->isAjax()) {
                     return Response::json(['error' => $msg], 422);
@@ -155,7 +170,11 @@ class HeroBannerController
             }
 
             try {
-                $data['image_url'] = $this->uploadService->replace($file, 'banners', $banner['image_url']);
+                $newPath = $this->uploadBannerMedia($file);
+                if (!empty($banner['image_url'])) {
+                    $this->uploadService->delete($banner['image_url']);
+                }
+                $data['image_url'] = $newPath;
             } catch (\Exception $e) {
                 if ($request->isAjax()) {
                     return Response::json(['error' => $e->getMessage()], 422);
@@ -163,6 +182,16 @@ class HeroBannerController
                 flash('error', $e->getMessage(), 'error');
                 return Response::redirect('/admin/banners');
             }
+        } elseif ($mediaUrl !== '') {
+            if (!filter_var($mediaUrl, FILTER_VALIDATE_URL)) {
+                $msg = 'Please enter a valid Cloudinary / media URL.';
+                if ($request->isAjax()) {
+                    return Response::json(['error' => $msg], 422);
+                }
+                flash('error', $msg, 'error');
+                return Response::redirect('/admin/banners');
+            }
+            $data['image_url'] = $mediaUrl;
         }
 
         $updated = $this->repo->update($id, $data);
@@ -202,5 +231,40 @@ class HeroBannerController
 
         flash('success', "Banner status changed to {$newStatus}.");
         return Response::redirect('/admin/banners');
+    }
+
+    /**
+     * Upload a hero banner image or video (MP4/WebM/MOV).
+     */
+    private function uploadBannerMedia(array $file): string
+    {
+        $finfo = finfo_open(FILEINFO_MIME_TYPE);
+        $mime = finfo_file($finfo, $file['tmp_name']);
+        finfo_close($finfo);
+
+        $videoMimes = [
+            'video/mp4' => 'mp4',
+            'video/webm' => 'webm',
+            'video/quicktime' => 'mov',
+        ];
+
+        if (isset($videoMimes[$mime])) {
+            $maxVideoBytes = 50 * 1024 * 1024;
+            if ($file['size'] > $maxVideoBytes) {
+                throw new \RuntimeException('Video file size exceeds 50 MB limit.');
+            }
+            $ext = $videoMimes[$mime];
+            $targetDir = dirname(__DIR__, 3) . '/public/uploads/banners';
+            if (!is_dir($targetDir)) {
+                mkdir($targetDir, 0755, true);
+            }
+            $filename = 'banner_' . bin2hex(random_bytes(8)) . '.' . $ext;
+            if (!move_uploaded_file($file['tmp_name'], $targetDir . '/' . $filename)) {
+                throw new \RuntimeException('Failed to save uploaded banner video.');
+            }
+            return 'uploads/banners/' . $filename;
+        }
+
+        return $this->uploadService->upload($file, 'banners');
     }
 }

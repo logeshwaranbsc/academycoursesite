@@ -31,6 +31,11 @@
 
   .dt-word-wrap { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .12em; margin-bottom: -.12em; }
   .dt-word { display: inline-block; will-change: transform; }
+  .text-gradient-gold .dt-word {
+    background: linear-gradient(135deg, #B38328 0%, #D4AF60 50%, #A07722 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
 
   .dt-line { transform-origin: 0 50%; }
   .dt-card-hover { transition: box-shadow .4s ease; will-change: transform; transform-style: preserve-3d; }

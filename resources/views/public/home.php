@@ -24,15 +24,15 @@ echo View::component('testimonials-grid', [
     'limit' => 3,
 ]);
 
-// 5. 4 Pillars Highlights
-echo View::component('highlights');
-
-// 6. Course Catalog Grid (Show top 6 on homepage)
+// 5. Course Catalog Grid (Show top 6 on homepage)
 echo View::component('courses-grid', [
     'courses' => $courses,
     'limit' => 6,
     'showAllLink' => true,
 ]);
+
+// 6. 4 Pillars Highlights (After Courses)
+echo View::component('highlights');
 
 // Culture Videos Grid (Show top 3 on homepage)
 echo View::component('culture-videos-grid', [

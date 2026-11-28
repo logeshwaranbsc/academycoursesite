@@ -38,9 +38,14 @@ $lastPage = $pagination['last_page'] ?? 1;
                     <?php foreach ($items as $item): ?>
                         <tr>
                             <td>
-                                <?php if (!empty($item['image_url'])): ?>
+                                <?php if (!empty($item['image_url'])):
+                                    $ext = strtolower(pathinfo(parse_url($item['image_url'], PHP_URL_PATH) ?? $item['image_url'], PATHINFO_EXTENSION));
+                                    if (in_array($ext, ['mp4', 'webm', 'mov', 'm4v'], true) || str_contains($item['image_url'], '/video/upload/')):
+                                ?>
+                                    <video src="<?= upload_url($item['image_url']) ?>" muted playsinline style="width: 70px; height: 40px; object-fit: cover; border-radius: 4px;"></video>
+                                <?php else: ?>
                                     <img src="<?= upload_url($item['image_url']) ?>" alt="Banner" style="width: 70px; height: 40px; object-fit: cover; border-radius: 4px;">
-                                <?php endif; ?>
+                                <?php endif; endif; ?>
                             </td>
                             <td>
                                 <strong><?= e($item['title'] ?: 'Untitled Banner') ?></strong>
@@ -114,19 +119,20 @@ $lastPage = $pagination['last_page'] ?? 1;
             <?= csrf_field() ?>
 
             <div style="margin-bottom: 1rem;">
-                <label class="form-label">Banner Image <span style="color:red;">*</span></label>
-                <input type="file" name="image" accept="image/*" class="form-input" data-preview="create-banner-preview" required>
+                <label class="form-label">Upload Image or Video (MP4 / WebM)</label>
+                <input type="file" name="image" accept="image/*,video/mp4,video/webm,video/quicktime" class="form-input" data-preview="create-banner-preview">
                 <img id="create-banner-preview" src="" alt="Preview" style="display:none; width: 100%; height: 120px; object-fit: cover; margin-top: 0.5rem; border-radius: 4px;">
             </div>
 
             <div style="margin-bottom: 1rem;">
-                <label class="form-label">Title</label>
-                <input type="text" name="title" class="form-input" placeholder="e.g. Build Your Career With Confidence">
+                <label class="form-label">OR Cloudinary Image / Video URL</label>
+                <input type="url" name="media_url" class="form-input" placeholder="https://res.cloudinary.com/.../banner.jpg or .mp4">
+                <small style="color: #6B7280; font-size: 0.75rem;">Provide either a file upload above or a Cloudinary URL.</small>
             </div>
 
             <div style="margin-bottom: 1rem;">
-                <label class="form-label">Subtitle</label>
-                <textarea name="subtitle" class="form-input" rows="2" placeholder="Brief supporting description"></textarea>
+                <label class="form-label">Banner Label (Optional, for admin reference)</label>
+                <input type="text" name="title" class="form-input" placeholder="e.g. Main Admissions Banner">
             </div>
 
             <div class="grid grid-cols-2 gap-4" style="margin-bottom: 1rem;">
@@ -174,19 +180,20 @@ $lastPage = $pagination['last_page'] ?? 1;
             <?= csrf_field() ?>
 
             <div style="margin-bottom: 1rem;">
-                <label class="form-label">Replace Image (Optional)</label>
-                <input type="file" name="image" accept="image/*" class="form-input" data-preview="edit-banner-preview">
+                <label class="form-label">Replace Image or Video File (Optional)</label>
+                <input type="file" name="image" accept="image/*,video/mp4,video/webm,video/quicktime" class="form-input" data-preview="edit-banner-preview">
                 <img id="edit-banner-preview" src="" alt="Current Banner" style="width: 100%; height: 120px; object-fit: cover; margin-top: 0.5rem; border-radius: 4px;">
             </div>
 
             <div style="margin-bottom: 1rem;">
-                <label class="form-label">Title</label>
-                <input type="text" id="edit-banner-title" name="title" class="form-input">
+                <label class="form-label">OR Cloudinary Image / Video URL (Optional)</label>
+                <input type="url" id="edit-banner-media-url" name="media_url" class="form-input" placeholder="https://res.cloudinary.com/.../banner.jpg or .mp4">
             </div>
 
             <div style="margin-bottom: 1rem;">
-                <label class="form-label">Subtitle</label>
-                <textarea id="edit-banner-subtitle" name="subtitle" class="form-input" rows="2"></textarea>
+                <label class="form-label">Banner Label (Optional)</label>
+                <input type="text" id="edit-banner-title" name="title" class="form-input">
+                <input type="hidden" id="edit-banner-subtitle" name="subtitle" value="">
             </div>
 
             <div class="grid grid-cols-2 gap-4" style="margin-bottom: 1rem;">
@@ -234,9 +241,14 @@ function editBanner(item) {
     document.getElementById('edit-banner-order').value = item.display_order || 0;
     document.getElementById('edit-banner-status').value = item.status || 'active';
 
+    const mediaUrlInput = document.getElementById('edit-banner-media-url');
+    if (mediaUrlInput) {
+        mediaUrlInput.value = (item.image_url && /^https?:\/\//i.test(item.image_url)) ? item.image_url : '';
+    }
+
     const prev = document.getElementById('edit-banner-preview');
     if (item.image_url) {
-        prev.src = '<?= base_url() ?>/' + item.image_url.replace(/^\//, '');
+        prev.src = /^https?:\/\//i.test(item.image_url) ? item.image_url : '<?= base_url() ?>/' + item.image_url.replace(/^\//, '');
         prev.style.display = 'block';
     } else {
         prev.style.display = 'none';
