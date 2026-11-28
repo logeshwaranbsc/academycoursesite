@@ -65,6 +65,22 @@ $useMarquee = !empty($showAllLink);
         width: 300px;
         flex-shrink: 0;
     }
+    @media (max-width: 639px) {
+        .placement-marquee-track {
+            gap: 1rem;
+        }
+        .placement-marquee-track .placement-showcase-card {
+            width: 240px;
+            padding: 1.35rem 1rem 1.25rem;
+        }
+        .placement-stage {
+            height: 185px;
+        }
+        .placement-photo {
+            width: 126px;
+            height: 162px;
+        }
+    }
     .placement-showcase-card:hover {
         transform: translateY(-4px);
         box-shadow: 0 16px 32px rgba(16, 36, 62, 0.1);

@@ -68,6 +68,18 @@ $useCarousel = !empty($showAllLink);
     }
     .story-arrow-prev { left: -0.75rem; }
     .story-arrow-next { right: -0.75rem; }
+    @media (max-width: 639px) {
+        .story-reels-track .story-reel-card {
+            max-height: 280px;
+        }
+        .story-arrow {
+            width: 2rem;
+            height: 2rem;
+            font-size: 1.15rem;
+        }
+        .story-arrow-prev { left: 0.25rem; }
+        .story-arrow-next { right: 0.25rem; }
+    }
     .story-reels-grid {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
