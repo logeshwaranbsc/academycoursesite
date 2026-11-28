@@ -47,8 +47,8 @@ $selectedCourse = $defaultCourse ?? ($_GET['course'] ?? old('course', ''));
     }
     .enquiry-modern-card .form-input:focus {
         background-color: #ffffff;
-        border-color: #d4a72c;
-        box-shadow: 0 0 0 3px rgba(212, 167, 44, 0.18);
+        border-color: #070049;
+        box-shadow: 0 0 0 3px rgba(7, 0, 73, 0.18);
         outline: none;
     }
     .enquiry-modern-card .form-input.error {
@@ -64,17 +64,17 @@ $selectedCourse = $defaultCourse ?? ($_GET['course'] ?? old('course', ''));
         padding: 0.9rem 1.5rem;
         border: none;
         border-radius: 9999px;
-        background: linear-gradient(135deg, #d4a72c, #b8871b);
+        background: linear-gradient(135deg, #070049, #1d4ed8);
         color: #ffffff;
         font-size: 0.95rem;
         font-weight: 700;
         cursor: pointer;
-        box-shadow: 0 8px 22px rgba(212, 167, 44, 0.35);
+        box-shadow: 0 8px 22px rgba(7, 0, 73, 0.35);
         transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
     .enquiry-submit-btn:hover {
         transform: translateY(-2px);
-        box-shadow: 0 12px 28px rgba(212, 167, 44, 0.45);
+        box-shadow: 0 12px 28px rgba(7, 0, 73, 0.45);
     }
     .enquiry-submit-btn:disabled {
         opacity: 0.7;

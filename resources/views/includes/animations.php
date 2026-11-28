@@ -15,7 +15,7 @@
 
   #dt-progress {
     position: fixed; top: 0; left: 0; height: 3px; width: 100%;
-    background: linear-gradient(90deg, #b8893a, #e6c77a);
+    background: linear-gradient(90deg, #070049, #3b82f6);
     transform-origin: 0 50%; transform: scaleX(0); z-index: 9999; pointer-events: none;
   }
   #dt-preloader {
@@ -27,12 +27,12 @@
   }
   #dt-preloader .dt-pre-logo span { display: inline-block; transform: translateY(110%); }
   #dt-preloader .dt-pre-bar { width: 160px; height: 2px; background: rgba(255,255,255,.15); overflow: hidden; }
-  #dt-preloader .dt-pre-bar i { display: block; height: 100%; width: 100%; background: #c9a24d; transform: scaleX(0); transform-origin: 0 50%; }
+  #dt-preloader .dt-pre-bar i { display: block; height: 100%; width: 100%; background: #3b82f6; transform: scaleX(0); transform-origin: 0 50%; }
 
   .dt-word-wrap { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .12em; margin-bottom: -.12em; }
   .dt-word { display: inline-block; will-change: transform; }
   .text-gradient-gold .dt-word {
-    background: linear-gradient(135deg, #B38328 0%, #D4AF60 50%, #A07722 100%);
+    background: linear-gradient(135deg, #070049 0%, #2563eb 50%, #1d4ed8 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
   }

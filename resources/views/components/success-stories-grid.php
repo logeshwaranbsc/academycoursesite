@@ -165,9 +165,9 @@ $useCarousel = !empty($showAllLink);
     }
 </style>
 
-<section class="section-alt" id="success-stories">
+<section class="section-alt" id="success-stories" style="padding-top: 2.5rem;">
     <div class="container-main">
-        <div style="text-align: center; max-width: 680px; margin: 0 auto 3rem;">
+        <div style="text-align: center; max-width: 680px; margin: 0 auto 2rem;">
             <span class="section-label">Real Transformations</span>
             <h2 class="section-title">Our Success Stories</h2>
             <div class="section-divider-center"></div>

@@ -61,7 +61,7 @@ $whatsapp = $settings['whatsapp'] ?? '+91 98765 43210';
 
             <!-- WhatsApp Chat -->
             <div class="card" style="padding: 1.75rem;">
-                <div style="width: 2.75rem; height: 2.75rem; border-radius: 10px; background: rgba(212, 167, 44, 0.14); color: var(--color-gold-dark); display: inline-flex; align-items: center; justify-content: center; margin-bottom: 1rem;">
+                <div style="width: 2.75rem; height: 2.75rem; border-radius: 10px; background: rgba(7, 0, 73, 0.14); color: var(--color-gold-dark); display: inline-flex; align-items: center; justify-content: center; margin-bottom: 1rem;">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
                 </div>
                 <h4 style="font-size: 1rem; color: var(--color-navy); margin-bottom: 0.35rem;">WhatsApp Chat</h4>

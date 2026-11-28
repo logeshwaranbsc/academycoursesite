@@ -145,7 +145,7 @@ $useMarquee = !empty($showAllLink);
     }
 </style>
 
-<section class="section placements-grid-bg" id="placements">
+<section class="section placements-grid-bg" id="placements" style="padding-bottom: 2.5rem;">
     <div class="container-main">
         <div style="text-align: center; max-width: 680px; margin: 0 auto 2.5rem;">
             <span class="section-label">Proven Track Record</span>
@@ -236,7 +236,7 @@ $useMarquee = !empty($showAllLink);
             <?php endif; ?>
 
             <?php if (!empty($showAllLink)): ?>
-                <div style="text-align: center; margin-top: 2rem;">
+                <div style="text-align: center; margin-top: 1.25rem;">
                     <a href="<?= base_url('placements') ?>" class="btn-viewall">
                         <span>View More Placements</span>
                         <span class="btn-viewall-arrow" aria-hidden="true">&rarr;</span>
