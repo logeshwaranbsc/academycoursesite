@@ -36,16 +36,22 @@ date_default_timezone_set('Asia/Kolkata');
 if (session_status() === PHP_SESSION_NONE) {
     $sessionPath = ROOT_PATH . '/storage/sessions';
     if (!is_dir($sessionPath)) {
-        @mkdir($sessionPath, 0777, true);
+        @mkdir($sessionPath, 0775, true);
     }
-    @session_save_path($sessionPath);
+    if (is_dir($sessionPath) && is_writable($sessionPath)) {
+        @session_save_path($sessionPath);
+    }
+
+    $isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+        || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https')
+        || ((int)($_SERVER['SERVER_PORT'] ?? 0) === 443);
 
     $lifetime = (int)($_ENV['SESSION_LIFETIME'] ?? 7200);
     session_set_cookie_params([
         'lifetime' => $lifetime,
         'path' => '/',
         'domain' => '',
-        'secure' => isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on',
+        'secure' => $isHttps,
         'httponly' => true,
         'samesite' => 'Lax',
     ]);

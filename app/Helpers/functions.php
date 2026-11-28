@@ -41,10 +41,17 @@ if (!function_exists('base_url')) {
     function base_url(string $path = ''): string
     {
         $appUrl = Config::get('app.url', '');
-        if ($appUrl === '') {
-            $scheme = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on') ? 'https' : 'http';
-            $host = $_SERVER['HTTP_HOST'] ?? 'localhost:8000';
-            $appUrl = "{$scheme}://{$host}";
+        $host = $_SERVER['HTTP_HOST'] ?? '';
+        $isLocalEnv = $appUrl !== '' && (str_contains($appUrl, 'localhost') || str_contains($appUrl, '127.0.0.1'));
+        $isRemoteHost = $host !== '' && !str_starts_with($host, 'localhost') && !str_starts_with($host, '127.0.0.1');
+
+        if ($appUrl === '' || ($isLocalEnv && $isRemoteHost)) {
+            $isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+                || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https')
+                || ((int)($_SERVER['SERVER_PORT'] ?? 0) === 443);
+            $scheme = $isHttps ? 'https' : 'http';
+            $resolvedHost = $host !== '' ? $host : 'localhost:8000';
+            $appUrl = "{$scheme}://{$resolvedHost}";
         }
         $appUrl = rtrim($appUrl, '/');
         $path = ltrim($path, '/');
