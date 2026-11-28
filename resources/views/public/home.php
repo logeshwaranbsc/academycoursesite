@@ -1,37 +1,37 @@
 <?php
 use App\Core\View;
 
-// Hero Banner Slider
+// 1. Hero Banner Slider
 echo View::component('hero-slider', ['heroBanners' => $heroBanners]);
 
-// 4 Pillars Highlights
+// 2. Placed Students (Right after Hero, single-row auto-scrolling marquee)
+echo View::component('placements-grid', [
+    'placements' => $placements,
+    'limit' => 12,
+    'showAllLink' => true,
+]);
+
+// 3. Success Stories (4-column vertical reel/story cards)
+echo View::component('success-stories-grid', [
+    'successStories' => $successStories,
+    'limit' => 4,
+    'showAllLink' => true,
+]);
+
+// 4. Video Testimonials & Student Reviews
+echo View::component('testimonials-grid', [
+    'testimonials' => $testimonials,
+    'limit' => 3,
+]);
+
+// 5. 4 Pillars Highlights
 echo View::component('highlights');
 
-// Course Catalog Grid (Show top 6 on homepage)
+// 6. Course Catalog Grid (Show top 6 on homepage)
 echo View::component('courses-grid', [
     'courses' => $courses,
     'limit' => 6,
     'showAllLink' => true,
-]);
-
-// Placements Grid (Show top 8 on homepage)
-echo View::component('placements-grid', [
-    'placements' => $placements,
-    'limit' => 8,
-    'showAllLink' => true,
-]);
-
-// Success Stories Grid (Show top 3 on homepage)
-echo View::component('success-stories-grid', [
-    'successStories' => $successStories,
-    'limit' => 3,
-    'showAllLink' => true,
-]);
-
-// Testimonials Grid (Show top 3 on homepage)
-echo View::component('testimonials-grid', [
-    'testimonials' => $testimonials,
-    'limit' => 3,
 ]);
 
 // Culture Videos Grid (Show top 3 on homepage)
