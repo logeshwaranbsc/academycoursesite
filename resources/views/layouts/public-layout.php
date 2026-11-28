@@ -18,10 +18,10 @@ $currentPath = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
     <title><?= e($title ?? "{$academyName} — Build Your Career With Confidence") ?></title>
     <meta name="description" content="<?= e($metaDescription ?? "{$academyName} offers industry-relevant professional courses with expert mentorship, practical training, and dedicated career support.") ?>">
 
-    <!-- Google Fonts: Libre Baskerville + Source Sans 3 -->
+    <!-- Google Fonts: IBM Plex Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="<?= asset('images/favicon.svg') ?>">
@@ -241,5 +241,6 @@ $currentPath = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
 
     <!-- Scripts -->
     <script src="<?= asset('js/main.js') ?>"></script>
+    <?php include __DIR__ . '/../includes/animations.php'; ?>
 </body>
 </html>
