@@ -135,12 +135,18 @@ $currentPath = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
                 <!-- Column 1: Brand & Bio -->
                 <div>
                     <div class="flex items-center gap-2.5" style="margin-bottom: 1.25rem;">
-                        <div style="width: 2.25rem; height: 2.25rem; background-color: var(--color-gold); color: #fff; font-weight: bold; font-size: 1.125rem; display: flex; align-items: center; justify-content: center; border-radius: 4px;">
-                            <?= e(mb_substr($academyName, 0, 1)) ?>
-                        </div>
-                        <span style="font-family: var(--font-heading); font-size: 1.25rem; font-weight: 700; color: #fff;">
-                            <?= e($academyName) ?>
-                        </span>
+                        <?php if (!empty($logoUrl)): ?>
+                            <a href="<?= base_url() ?>" style="display: inline-flex; align-items: center; background: rgba(255,255,255,0.95); padding: 0.35rem 0.75rem; border-radius: 8px;">
+                                <img src="<?= upload_url($logoUrl) ?>" alt="<?= e($academyName) ?>" style="height: 2.25rem; width: auto; object-fit: contain;">
+                            </a>
+                        <?php else: ?>
+                            <div style="width: 2.25rem; height: 2.25rem; background-color: var(--color-gold); color: #fff; font-weight: bold; font-size: 1.125rem; display: flex; align-items: center; justify-content: center; border-radius: 4px;">
+                                <?= e(mb_substr($academyName, 0, 1)) ?>
+                            </div>
+                            <span style="font-family: var(--font-heading); font-size: 1.25rem; font-weight: 700; color: #fff;">
+                                <?= e($academyName) ?>
+                            </span>
+                        <?php endif; ?>
                     </div>
                     <p style="font-size: 0.875rem; color: #9CA3AF; line-height: 1.7; margin-bottom: 1.5rem;">
                         Building confident professionals through industry-relevant education, expert mentorship, and hands-on training.

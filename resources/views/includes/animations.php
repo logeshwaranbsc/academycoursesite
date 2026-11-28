@@ -23,7 +23,7 @@
     display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 18px;
   }
   #dt-preloader .dt-pre-logo {
-    font-family: var(--font-heading); font-weight: 700; font-size: 28px; line-height: 1; color: #fff; letter-spacing: .02em; overflow: hidden;
+    font-family: var(--font-heading); font-weight: 700; font-size: clamp(1.35rem, 4vw, 1.75rem); line-height: 1.2; color: #fff; letter-spacing: .02em; overflow: hidden; text-align: center; padding: 0 1rem;
   }
   #dt-preloader .dt-pre-logo span { display: inline-block; transform: translateY(110%); }
   #dt-preloader .dt-pre-bar { width: 160px; height: 2px; background: rgba(255,255,255,.15); overflow: hidden; }
@@ -62,7 +62,7 @@
 
 <div id="dt-progress"></div>
 <div id="dt-preloader" aria-hidden="true">
-  <div class="dt-pre-logo"><?php foreach (str_split('Digital Teenz') as $ch): ?><span><?= $ch === ' ' ? '&nbsp;' : htmlspecialchars($ch) ?></span><?php endforeach; ?></div>
+  <div class="dt-pre-logo"><?php foreach (str_split('Digital Teenz Academy') as $ch): ?><span><?= $ch === ' ' ? '&nbsp;' : htmlspecialchars($ch) ?></span><?php endforeach; ?></div>
   <div class="dt-pre-bar"><i></i></div>
 </div>
 
