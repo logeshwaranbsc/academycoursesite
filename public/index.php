@@ -63,9 +63,10 @@ try {
     $request = new \App\Core\Request();
     $router = new \App\Core\Router();
 
-    // Load Routes
-    require ROOT_PATH . '/routes/web.php';
+    // Load Routes (admin first, then public web, then custom-page catch-all)
     require ROOT_PATH . '/routes/admin.php';
+    require ROOT_PATH . '/routes/web.php';
+    $router->get('/{slug}', [\App\Controllers\Public\CustomPageController::class, 'show']);
 
     // Server-level URL Redirects (301 / 302) from seo_redirects
     if ($request->method() === 'GET' && !str_starts_with($request->path(), '/admin')) {
