@@ -9,8 +9,13 @@ use App\Controllers\Public\PlacementController;
 use App\Controllers\Public\SuccessStoryController;
 use App\Controllers\Public\GalleryController;
 use App\Controllers\Public\ContactController;
+use App\Controllers\Public\CustomPageController;
+use App\Controllers\Public\SeoPublicController;
 
 /** @var Router $router */
+
+$router->get('/sitemap.xml', [SeoPublicController::class, 'sitemap']);
+$router->get('/robots.txt', [SeoPublicController::class, 'robots']);
 
 $router->get('/', [HomeController::class, 'index']);
 $router->get('/about', [AboutController::class, 'index']);
@@ -24,3 +29,6 @@ $router->get('/contact', [ContactController::class, 'index']);
 // Enquiry submissions
 $router->post('/contact', [ContactController::class, 'submit'], [CsrfMiddleware::class]);
 $router->post('/enquiries', [ContactController::class, 'submit'], [CsrfMiddleware::class]);
+
+// Custom pages created via Page Builder (must remain last)
+$router->get('/{slug}', [CustomPageController::class, 'show']);

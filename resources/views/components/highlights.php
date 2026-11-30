@@ -1,3 +1,10 @@
+<?php
+$cd = $customData ?? [];
+$hTitle = !empty($cd['title']) ? $cd['title'] : '';
+$hSubtitle = !empty($cd['subtitle']) ? $cd['subtitle'] : 'Four foundational pillars engineered to bridge academic learning and high-impact enterprise engineering.';
+$customItems = (!empty($cd['items']) && is_array($cd['items'])) ? $cd['items'] : null;
+$accents = ['cyan', 'gold', 'purple', 'emerald'];
+?>
 <section id="highlights" class="freaky-highlights-section">
     <!-- Ambient Dynamic Background & Cyber Grid -->
     <div class="freaky-bg-grid"></div>
@@ -10,13 +17,41 @@
         <!-- Section Header with Pulsing Beacon Badge -->
         <div class="freaky-header">
             <h2 class="freaky-title">
-                Engineered For <span class="text-gradient-gold">Peak Performance</span>
+                <?php if ($hTitle !== ''): ?>
+                    <?= e($hTitle) ?>
+                <?php else: ?>
+                    Engineered For <span class="text-gradient-gold">Peak Performance</span>
+                <?php endif; ?>
             </h2>
             <p class="freaky-subtitle">
-                Four foundational pillars engineered to bridge academic learning and high-impact enterprise engineering.
+                <?= e($hSubtitle) ?>
             </p>
         </div>
 
+        <?php if ($customItems !== null): ?>
+            <div class="freaky-cards-grid" id="freaky-cards-container">
+                <?php foreach ($customItems as $idx => $item):
+                    $accent = $accents[$idx % count($accents)];
+                    $num = str_pad((string)($idx + 1), 2, '0', STR_PAD_LEFT);
+                ?>
+                    <div class="freaky-card reveal-init" data-accent="<?= $accent ?>">
+                        <div class="freaky-card-glow"></div>
+                        <div class="freaky-card-inner">
+                            <span class="card-number"><?= $num ?></span>
+                            <?php if (!empty($item['tag'])): ?>
+                                <div class="card-tag"><?= e($item['tag']) ?></div>
+                            <?php endif; ?>
+                            <h3 class="card-title"><?= e($item['title'] ?? '') ?></h3>
+                            <p class="card-desc"><?= e($item['description'] ?? '') ?></p>
+                            <div class="card-footer">
+                                <?php if (!empty($item['badge1'])): ?><span class="badge-micro"><?= e($item['badge1']) ?></span><?php endif; ?>
+                                <?php if (!empty($item['badge2'])): ?><span class="badge-micro"><?= e($item['badge2']) ?></span><?php endif; ?>
+                            </div>
+                        </div>
+                    </div>
+                <?php endforeach; ?>
+            </div>
+        <?php else: ?>
         <!-- 4 3D Holographic Interactive Cards -->
         <div class="freaky-cards-grid" id="freaky-cards-container">
             <!-- 01. Industry-Relevant Training -->
@@ -128,5 +163,6 @@
                 </div>
             </div>
         </div>
+        <?php endif; ?>
     </div>
 </section>

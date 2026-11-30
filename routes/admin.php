@@ -15,6 +15,7 @@ use App\Controllers\Admin\CultureVideoController;
 use App\Controllers\Admin\GalleryController;
 use App\Controllers\Admin\EnquiryController;
 use App\Controllers\Admin\SettingsController;
+use App\Controllers\Admin\SeoController;
 use App\Core\Response;
 
 /** @var Router $router */
@@ -129,4 +130,28 @@ $router->group(['prefix' => '/admin', 'middleware' => [AuthMiddleware::class]], 
     // Settings
     $router->get('/settings', [SettingsController::class, 'index']);
     $router->post('/settings', [SettingsController::class, 'update'], [CsrfMiddleware::class]);
+
+    // SEO Management & Homepage Section Builder
+    $router->get('/seo', [SeoController::class, 'index']);
+    $router->post('/seo/upload-image', [SeoController::class, 'uploadImage'], [CsrfMiddleware::class]);
+    $router->post('/seo/sections', [SeoController::class, 'saveSections'], [CsrfMiddleware::class]);
+    $router->post('/seo/global', [SeoController::class, 'saveGlobal'], [CsrfMiddleware::class]);
+    $router->post('/seo/pages', [SeoController::class, 'storePage'], [CsrfMiddleware::class]);
+    $router->post('/seo/pages/{id}', [SeoController::class, 'updatePage'], [CsrfMiddleware::class]);
+    $router->post('/seo/pages/{id}/delete', [SeoController::class, 'deletePage'], [CsrfMiddleware::class]);
+    $router->post('/seo/audit/run', [SeoController::class, 'runAudit'], [CsrfMiddleware::class]);
+    $router->post('/seo/audit/issues/{id}/status', [SeoController::class, 'updateIssueStatus'], [CsrfMiddleware::class]);
+    $router->post('/seo/sitemap/generate', [SeoController::class, 'generateSitemap'], [CsrfMiddleware::class]);
+    $router->post('/seo/sitemap/pages/{id}', [SeoController::class, 'updateSitemapPage'], [CsrfMiddleware::class]);
+    $router->get('/seo/sitemap/download', [SeoController::class, 'downloadSitemap']);
+    $router->post('/seo/robots/save', [SeoController::class, 'saveRobots'], [CsrfMiddleware::class]);
+    $router->post('/seo/robots/reset', [SeoController::class, 'resetRobots'], [CsrfMiddleware::class]);
+    $router->post('/seo/schema', [SeoController::class, 'storeSchema'], [CsrfMiddleware::class]);
+    $router->post('/seo/schema/{id}/toggle', [SeoController::class, 'toggleSchema'], [CsrfMiddleware::class]);
+    $router->post('/seo/schema/{id}/delete', [SeoController::class, 'deleteSchema'], [CsrfMiddleware::class]);
+    $router->post('/seo/images/sync', [SeoController::class, 'syncImages'], [CsrfMiddleware::class]);
+    $router->post('/seo/images/{id}', [SeoController::class, 'updateImage'], [CsrfMiddleware::class]);
+    $router->post('/seo/redirects', [SeoController::class, 'storeRedirect'], [CsrfMiddleware::class]);
+    $router->post('/seo/redirects/{id}/delete', [SeoController::class, 'deleteRedirect'], [CsrfMiddleware::class]);
+    $router->post('/seo/google', [SeoController::class, 'saveGoogle'], [CsrfMiddleware::class]);
 });

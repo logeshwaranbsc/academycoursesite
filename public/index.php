@@ -67,6 +67,23 @@ try {
     require ROOT_PATH . '/routes/web.php';
     require ROOT_PATH . '/routes/admin.php';
 
+    // Server-level URL Redirects (301 / 302) from seo_redirects
+    if ($request->method() === 'GET' && !str_starts_with($request->path(), '/admin')) {
+        try {
+            $seoRepo = new \App\Repositories\SeoRepository();
+            $redirect = $seoRepo->findActiveRedirect($request->path());
+            if ($redirect && !empty($redirect['new_url'])) {
+                $target = str_starts_with($redirect['new_url'], 'http')
+                    ? $redirect['new_url']
+                    : base_url(ltrim($redirect['new_url'], '/'));
+                $code = (int)($redirect['redirect_type'] ?? 301) === 302 ? 302 : 301;
+                header("Location: {$target}", true, $code);
+                exit;
+            }
+        } catch (\Throwable $ignored) {
+        }
+    }
+
     // Dispatch
     $response = $router->dispatch($request);
     $response->send();

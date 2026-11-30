@@ -1,61 +1,37 @@
 <?php
 use App\Core\View;
+use App\Repositories\SeoRepository;
 
-// 1. Hero Banner Slider
-echo View::component('hero-slider', ['heroBanners' => $heroBanners]);
+$sectionRenderers = [
+    'hero-slider' => fn() => View::component('hero-slider', ['heroBanners' => $heroBanners]),
+    'placements-grid' => fn() => View::component('placements-grid', ['placements' => $placements, 'limit' => 12, 'showAllLink' => true]),
+    'success-stories-grid' => fn() => View::component('success-stories-grid', ['successStories' => $successStories, 'limit' => 15, 'showAllLink' => true]),
+    'testimonials-grid' => fn() => View::component('testimonials-grid', ['testimonials' => $testimonials, 'limit' => 3]),
+    'courses-grid' => fn() => View::component('courses-grid', ['courses' => $courses, 'limit' => 6, 'showAllLink' => true]),
+    'highlights' => fn() => View::component('highlights'),
+    'culture-videos-grid' => fn() => View::component('culture-videos-grid', ['cultureVideos' => $cultureVideos, 'limit' => 15]),
+    'gallery-grid' => fn() => View::component('gallery-grid', ['galleryItems' => $galleryItems, 'galleryCategories' => $galleryCategories, 'limit' => 8]),
+    'batches-table' => fn() => View::component('batches-table', ['upcomingBatches' => $upcomingBatches]),
+    'why-choose-us' => fn() => View::component('why-choose-us'),
+    'enquiry-form' => fn() => View::component('enquiry-form', ['courses' => $courses]),
+];
 
-// 2. Placed Students (Right after Hero, single-row auto-scrolling marquee)
-echo View::component('placements-grid', [
-    'placements' => $placements,
-    'limit' => 12,
-    'showAllLink' => true,
-]);
+$orderedSections = [];
+try {
+    $orderedSections = (new SeoRepository())->getHomepageSections();
+} catch (\Throwable $ignored) {
+}
 
-// 3. Success Stories (5-per-row vertical reel video carousel)
-echo View::component('success-stories-grid', [
-    'successStories' => $successStories,
-    'limit' => 15,
-    'showAllLink' => true,
-]);
-
-// 4. Video Testimonials & Student Reviews
-echo View::component('testimonials-grid', [
-    'testimonials' => $testimonials,
-    'limit' => 3,
-]);
-
-// 5. Course Catalog Grid (Show top 6 on homepage)
-echo View::component('courses-grid', [
-    'courses' => $courses,
-    'limit' => 6,
-    'showAllLink' => true,
-]);
-
-// 6. 4 Pillars Highlights (After Courses)
-echo View::component('highlights');
-
-// Culture Collage (Show up to 15 on homepage)
-echo View::component('culture-videos-grid', [
-    'cultureVideos' => $cultureVideos,
-    'limit' => 15,
-]);
-
-// Campus Gallery
-echo View::component('gallery-grid', [
-    'galleryItems' => $galleryItems,
-    'galleryCategories' => $galleryCategories,
-    'limit' => 8,
-]);
-
-// Upcoming Batches Table
-echo View::component('batches-table', [
-    'upcomingBatches' => $upcomingBatches,
-]);
-
-// Why Choose Us Section
-echo View::component('why-choose-us');
-
-// Public Enquiry Section
-echo View::component('enquiry-form', [
-    'courses' => $courses,
-]);
+if (!empty($orderedSections)) {
+    foreach ($orderedSections as $sec) {
+        if ((int)($sec['is_enabled'] ?? 1) !== 1) continue;
+        $key = $sec['section_key'] ?? '';
+        if (isset($sectionRenderers[$key])) {
+            echo $sectionRenderers[$key]();
+        }
+    }
+} else {
+    foreach ($sectionRenderers as $render) {
+        echo $render();
+    }
+}

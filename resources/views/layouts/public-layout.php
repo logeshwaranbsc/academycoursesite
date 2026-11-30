@@ -6,6 +6,36 @@ $phone = $settings['phone'] ?? '+91 98765 43210';
 $email = $settings['email'] ?? 'info@Digital Teenz Academyacademy.com';
 $address = $settings['address'] ?? '123, Education Hub, Koramangala, Bangalore – 560 095';
 $currentPath = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
+
+$seoData = [];
+try {
+    $seoService = new \App\Services\SeoService();
+    $seoData = $seoService->resolvePageSeo($currentPath ?: '/', [
+        'title' => $title ?? "{$academyName} — Build Your Career With Confidence",
+        'metaDescription' => $metaDescription ?? "{$academyName} offers industry-relevant professional courses with expert mentorship, practical training, and dedicated career support.",
+    ]);
+} catch (\Throwable $ignored) {
+    $seoData = [
+        'title' => $title ?? "{$academyName} — Build Your Career With Confidence",
+        'description' => $metaDescription ?? '',
+        'keywords' => '',
+        'canonical' => '',
+        'robots' => 'index, follow',
+        'og_title' => $title ?? $academyName,
+        'og_description' => $metaDescription ?? '',
+        'og_image' => '',
+        'twitter_title' => $title ?? $academyName,
+        'twitter_description' => $metaDescription ?? '',
+        'twitter_image' => '',
+        'favicon_url' => '',
+        'gsc_verification' => '',
+        'ga4_id' => '',
+        'gtm_id' => '',
+        'custom_scripts' => '',
+        'schemas' => [],
+    ];
+}
+$resolvedFavicon = !empty($seoData['favicon_url']) ? upload_url($seoData['favicon_url']) : asset('images/favicon.svg');
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -15,8 +45,45 @@ $currentPath = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
     <meta name="theme-color" content="#070049">
     <meta name="csrf-token" content="<?= e(csrf_token()) ?>">
 
-    <title><?= e($title ?? "{$academyName} — Build Your Career With Confidence") ?></title>
-    <meta name="description" content="<?= e($metaDescription ?? "{$academyName} offers industry-relevant professional courses with expert mentorship, practical training, and dedicated career support.") ?>">
+    <title><?= e($seoData['title']) ?></title>
+    <?php if (!empty($seoData['description'])): ?>
+        <meta name="description" content="<?= e($seoData['description']) ?>">
+    <?php endif; ?>
+    <?php if (!empty($seoData['keywords'])): ?>
+        <meta name="keywords" content="<?= e($seoData['keywords']) ?>">
+    <?php endif; ?>
+    <?php if (!empty($seoData['robots'])): ?>
+        <meta name="robots" content="<?= e($seoData['robots']) ?>">
+    <?php endif; ?>
+    <?php if (!empty($seoData['canonical'])): ?>
+        <link rel="canonical" href="<?= e($seoData['canonical']) ?>">
+    <?php endif; ?>
+    <?php if (!empty($seoData['gsc_verification'])): ?>
+        <meta name="google-site-verification" content="<?= e($seoData['gsc_verification']) ?>">
+    <?php endif; ?>
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="<?= e($seoData['og_title']) ?>">
+    <?php if (!empty($seoData['og_description'])): ?>
+        <meta property="og:description" content="<?= e($seoData['og_description']) ?>">
+    <?php endif; ?>
+    <?php if (!empty($seoData['canonical'])): ?>
+        <meta property="og:url" content="<?= e($seoData['canonical']) ?>">
+    <?php endif; ?>
+    <?php if (!empty($seoData['og_image'])): ?>
+        <meta property="og:image" content="<?= e(upload_url($seoData['og_image'])) ?>">
+    <?php endif; ?>
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="<?= e($seoData['twitter_title']) ?>">
+    <?php if (!empty($seoData['twitter_description'])): ?>
+        <meta name="twitter:description" content="<?= e($seoData['twitter_description']) ?>">
+    <?php endif; ?>
+    <?php if (!empty($seoData['twitter_image'])): ?>
+        <meta name="twitter:image" content="<?= e(upload_url($seoData['twitter_image'])) ?>">
+    <?php endif; ?>
 
     <!-- Google Fonts: IBM Plex Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,10 +91,25 @@ $currentPath = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 
     <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="<?= asset('images/favicon.svg') ?>">
+    <link rel="icon" type="image/svg+xml" href="<?= e($resolvedFavicon) ?>">
 
     <!-- Core Stylesheet -->
     <link rel="stylesheet" href="<?= asset('css/style.css') ?>?v=<?= @filemtime(ROOT_PATH . '/public/assets/css/style.css') ?: '1' ?>">
+
+    <?php foreach ($seoData['schemas'] ?? [] as $schemaRow): ?>
+        <script type="application/ld+json"><?= $schemaRow['json_ld'] ?></script>
+    <?php endforeach; ?>
+
+    <?php if (!empty($seoData['ga4_id'])): ?>
+        <script async src="https://www.googletagmanager.com/gtag/js?id=<?= e($seoData['ga4_id']) ?>"></script>
+        <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','<?= e($seoData['ga4_id']) ?>');</script>
+    <?php endif; ?>
+    <?php if (!empty($seoData['gtm_id'])): ?>
+        <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','<?= e($seoData['gtm_id']) ?>');</script>
+    <?php endif; ?>
+    <?php if (!empty($seoData['custom_scripts'])): ?>
+        <?= $seoData['custom_scripts'] ?>
+    <?php endif; ?>
 </head>
 <body class="bg-white">
 

@@ -15,6 +15,7 @@ $navItems = [
     'culture-videos' => ['label' => 'Culture Videos', 'url' => '/admin/culture-videos', 'icon' => '🎬'],
     'gallery' => ['label' => 'Gallery', 'url' => '/admin/gallery', 'icon' => '📷'],
     'enquiries' => ['label' => 'Enquiries', 'url' => '/admin/enquiries', 'icon' => '✉️'],
+    'seo' => ['label' => 'SEO Management', 'url' => '/admin/seo', 'icon' => '🔍'],
     'settings' => ['label' => 'Website Settings', 'url' => '/admin/settings', 'icon' => '⚙️'],
 ];
 ?>
@@ -32,7 +33,7 @@ $navItems = [
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <!-- Stylesheets -->
-    <link rel="stylesheet" href="<?= asset('css/style.css') ?>">
+    <link rel="stylesheet" href="<?= asset('css/style.css') ?>?v=<?= @filemtime(ROOT_PATH . '/public/assets/css/style.css') ?: '1' ?>">
     <style>
         .sidebar-brand {
             padding: 1.5rem 1.25rem;
