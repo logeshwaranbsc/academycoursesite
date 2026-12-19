@@ -52,6 +52,24 @@ class SettingsController
             'youtube_url' => trim((string)$request->input('youtube_url')),
         ];
 
+        $cards = [];
+        for ($i = 1; $i <= 5; $i++) {
+            $cardTitle = trim((string)$request->input("trust_card_{$i}_title"));
+            $cardSubtitle = trim((string)$request->input("trust_card_{$i}_subtitle"));
+            $showStars = $request->input("trust_card_{$i}_stars") === '1';
+            if ($cardTitle !== '' || $cardSubtitle !== '') {
+                $cards[] = [
+                    'show_stars' => $showStars,
+                    'title' => $cardTitle,
+                    'subtitle' => $cardSubtitle,
+                ];
+            }
+        }
+        $data['trust_strip_json'] = json_encode([
+            'enabled' => $request->input('trust_strip_enabled') === '1',
+            'cards' => $cards,
+        ], JSON_UNESCAPED_UNICODE);
+
         if (!$validator->validate($data, [
             'academy_name' => 'required|max:255',
             'email' => 'email|max:255',

@@ -10,6 +10,12 @@ $facebook = $settings['facebook_url'] ?? '';
 $instagram = $settings['instagram_url'] ?? '';
 $linkedin = $settings['linkedin_url'] ?? '';
 $youtube = $settings['youtube_url'] ?? '';
+
+$trustStrip = !empty($settings['trust_strip_json'])
+    ? (json_decode((string)$settings['trust_strip_json'], true) ?: \App\Repositories\SettingsRepository::defaultTrustStrip())
+    : \App\Repositories\SettingsRepository::defaultTrustStrip();
+$trustEnabled = (bool)($trustStrip['enabled'] ?? true);
+$trustCards = is_array($trustStrip['cards'] ?? null) ? $trustStrip['cards'] : [];
 ?>
 <div class="card" style="max-width: 800px; padding: 2.25rem;">
     <div style="margin-bottom: 2rem;">
@@ -98,6 +104,51 @@ $youtube = $settings['youtube_url'] ?? '';
             <div>
                 <label class="form-label">YouTube URL</label>
                 <input type="url" name="youtube_url" value="<?= e($youtube) ?>" class="form-input" placeholder="https://youtube.com/@...">
+            </div>
+        </div>
+
+        <!-- Home Page Trust Strip (Below Hero) -->
+        <div style="padding-top: 1.25rem; border-top: 1px solid var(--color-gray-200); margin-bottom: 2rem;">
+            <div class="flex items-center justify-between gap-4 flex-wrap" style="margin-bottom: 1rem;">
+                <div>
+                    <h4 style="font-size: 1rem; color: var(--color-navy); margin: 0 0 0.2rem 0;">
+                        Home Page Trust Strip (Below Hero Section)
+                    </h4>
+                    <p style="font-size: 0.8125rem; color: #6B7280; margin: 0;">
+                        5 highlight cards displayed immediately below the home page hero section.
+                    </p>
+                </div>
+                <div style="display: flex; align-items: center; gap: 0.75rem;">
+                    <label for="trust-strip-enabled" style="font-size: 0.8125rem; font-weight: 600; color: var(--color-navy); margin: 0;">Section Status:</label>
+                    <select id="trust-strip-enabled" name="trust_strip_enabled" class="form-input" style="width: auto; padding: 0.35rem 0.75rem; font-size: 0.875rem; font-weight: 600;">
+                        <option value="1" <?= $trustEnabled ? 'selected' : '' ?>>Enabled (Show on Home Page)</option>
+                        <option value="0" <?= !$trustEnabled ? 'selected' : '' ?>>Disabled (Hidden)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <?php
+                $defaultCards = \App\Repositories\SettingsRepository::defaultTrustStrip()['cards'];
+                for ($i = 1; $i <= 5; $i++):
+                    $card = $trustCards[$i - 1] ?? [];
+                    $def = $defaultCards[$i - 1];
+                    $valTitle = array_key_exists('title', $card) ? (string)$card['title'] : $def['title'];
+                    $valSub = array_key_exists('subtitle', $card) ? (string)$card['subtitle'] : $def['subtitle'];
+                    $valStars = array_key_exists('show_stars', $card) ? (bool)$card['show_stars'] : (bool)$def['show_stars'];
+                ?>
+                    <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 6px; padding: 0.9rem;">
+                        <div class="flex items-center justify-between" style="margin-bottom: 0.5rem;">
+                            <span style="font-size: 0.75rem; font-weight: 700; color: var(--color-navy);">Card <?= $i ?></span>
+                            <label style="display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.75rem; color: #B45309; cursor: pointer;">
+                                <input type="checkbox" name="trust_card_<?= $i ?>_stars" value="1" <?= $valStars ? 'checked' : '' ?>>
+                                ★★★★★ Stars
+                            </label>
+                        </div>
+                        <input type="text" name="trust_card_<?= $i ?>_title" value="<?= e($valTitle) ?>" class="form-input" placeholder="<?= e($def['title']) ?>" style="margin-bottom: 0.45rem; padding: 0.4rem 0.65rem;">
+                        <input type="text" name="trust_card_<?= $i ?>_subtitle" value="<?= e($valSub) ?>" class="form-input" placeholder="<?= e($def['subtitle']) ?>" style="padding: 0.4rem 0.65rem; font-size: 0.8125rem;">
+                    </div>
+                <?php endfor; ?>
             </div>
         </div>
 

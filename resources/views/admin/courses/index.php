@@ -97,7 +97,7 @@ $lastPage = $pagination['last_page'] ?? 1;
 
 <!-- Create Course Modal -->
 <div id="create-course-modal" class="modal-backdrop">
-    <div class="modal-box" style="padding: 2rem;">
+    <div class="modal-box" style="padding: 2rem; max-height: 90vh; overflow-y: auto;">
         <div class="flex items-center justify-between" style="margin-bottom: 1.5rem;">
             <h3 style="margin: 0; font-size: 1.25rem; color: var(--color-navy);">Add New Course</h3>
             <button type="button" onclick="closeModal('create-course-modal')" style="background:none; border:none; font-size: 1.5rem; cursor:pointer;">&times;</button>
@@ -113,7 +113,13 @@ $lastPage = $pagination['last_page'] ?? 1;
 
             <div style="margin-bottom: 1rem;">
                 <label class="form-label">Description <span style="color:red;">*</span></label>
-                <textarea name="description" class="form-input" rows="4" placeholder="Course syllabus, outcomes, prerequisites..." required></textarea>
+                <textarea name="description" class="form-input" rows="3" placeholder="Course syllabus, outcomes, prerequisites..." required></textarea>
+            </div>
+
+            <div style="margin-bottom: 1rem;">
+                <label class="form-label">Course Card Bullet Points (One per line)</label>
+                <textarea name="bullet_points" class="form-input" rows="5" placeholder="Digital marketing fundamentals&#10;Social media &amp; Canva design&#10;Reels basics with CapCut&#10;Google Business Profile&#10;Intro to Meta Ads&#10;2 portfolio projects"></textarea>
+                <small style="color: #6B7280; font-size: 0.75rem;">Each new line becomes a bullet point on the course card.</small>
             </div>
 
             <div class="grid grid-cols-2 gap-4" style="margin-bottom: 1rem;">
@@ -161,7 +167,7 @@ $lastPage = $pagination['last_page'] ?? 1;
 
 <!-- Edit Course Modal -->
 <div id="edit-course-modal" class="modal-backdrop">
-    <div class="modal-box" style="padding: 2rem;">
+    <div class="modal-box" style="padding: 2rem; max-height: 90vh; overflow-y: auto;">
         <div class="flex items-center justify-between" style="margin-bottom: 1.5rem;">
             <h3 style="margin: 0; font-size: 1.25rem; color: var(--color-navy);">Edit Course</h3>
             <button type="button" onclick="closeModal('edit-course-modal')" style="background:none; border:none; font-size: 1.5rem; cursor:pointer;">&times;</button>
@@ -177,7 +183,13 @@ $lastPage = $pagination['last_page'] ?? 1;
 
             <div style="margin-bottom: 1rem;">
                 <label class="form-label">Description <span style="color:red;">*</span></label>
-                <textarea id="edit-course-description" name="description" class="form-input" rows="4" required></textarea>
+                <textarea id="edit-course-description" name="description" class="form-input" rows="3" required></textarea>
+            </div>
+
+            <div style="margin-bottom: 1rem;">
+                <label class="form-label">Course Card Bullet Points (One per line)</label>
+                <textarea id="edit-course-bullet-points" name="bullet_points" class="form-input" rows="5" placeholder="Digital marketing fundamentals&#10;Social media &amp; Canva design"></textarea>
+                <small style="color: #6B7280; font-size: 0.75rem;">Each new line becomes a bullet point on the course card.</small>
             </div>
 
             <div class="grid grid-cols-2 gap-4" style="margin-bottom: 1rem;">
@@ -230,6 +242,7 @@ function editCourse(course) {
 
     document.getElementById('edit-course-title').value = course.title || '';
     document.getElementById('edit-course-description').value = course.description || '';
+    document.getElementById('edit-course-bullet-points').value = course.bullet_points || '';
     document.getElementById('edit-course-duration').value = course.duration || '';
     document.getElementById('edit-course-mode').value = course.mode || 'Classroom';
     document.getElementById('edit-course-price').value = course.price || '';

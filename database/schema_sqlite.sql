@@ -36,6 +36,7 @@ CREATE TABLE IF NOT EXISTS site_settings (
     instagram_url   TEXT            DEFAULT NULL,
     linkedin_url    TEXT            DEFAULT NULL,
     youtube_url     TEXT            DEFAULT NULL,
+    trust_strip_json TEXT           DEFAULT NULL,
     created_at      DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at      DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
@@ -48,6 +49,7 @@ CREATE TABLE IF NOT EXISTS courses (
     duration    VARCHAR(100)    NOT NULL,
     mode        VARCHAR(100)    NOT NULL DEFAULT 'Classroom',
     price       VARCHAR(50)     DEFAULT NULL,
+    bullet_points TEXT          DEFAULT NULL,
     status      VARCHAR(20)     NOT NULL DEFAULT 'active',
     created_at  DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at  DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP

@@ -3,7 +3,8 @@ use App\Core\View;
 use App\Repositories\SeoRepository;
 
 $sectionRenderers = [
-    'hero-slider' => fn() => View::component('hero-slider', ['heroBanners' => $heroBanners]),
+    'hero-slider' => fn() => View::component('hero-slider', ['heroBanners' => $heroBanners])
+        . View::component('trust-strip', ['settings' => $settings ?? []]),
     'placements-grid' => fn() => View::component('placements-grid', ['placements' => $placements, 'limit' => 12, 'showAllLink' => true]),
     'success-stories-grid' => fn() => View::component('success-stories-grid', ['successStories' => $successStories, 'limit' => 15, 'showAllLink' => true]),
     'testimonials-grid' => fn() => View::component('testimonials-grid', ['testimonials' => $testimonials, 'limit' => 3]),

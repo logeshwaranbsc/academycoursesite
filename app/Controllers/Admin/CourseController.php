@@ -45,6 +45,7 @@ class CourseController
         $data = [
             'title' => trim((string)$request->input('title')),
             'description' => trim((string)$request->input('description')),
+            'bullet_points' => trim((string)$request->input('bullet_points')),
             'duration' => trim((string)$request->input('duration')),
             'mode' => trim((string)$request->input('mode', 'Classroom')),
             'price' => trim((string)$request->input('price')),
@@ -102,6 +103,7 @@ class CourseController
         $data = [
             'title' => trim((string)$request->input('title')),
             'description' => trim((string)$request->input('description')),
+            'bullet_points' => trim((string)$request->input('bullet_points')),
             'duration' => trim((string)$request->input('duration')),
             'mode' => trim((string)$request->input('mode', 'Classroom')),
             'price' => trim((string)$request->input('price')),

@@ -7,6 +7,33 @@ use PDO;
 class CourseRepository extends BaseRepository
 {
     protected string $table = 'courses';
+    private static bool $schemaChecked = false;
+
+    public function __construct()
+    {
+        $this->ensureSchemaColumns();
+    }
+
+    private function ensureSchemaColumns(): void
+    {
+        if (self::$schemaChecked) {
+            return;
+        }
+        self::$schemaChecked = true;
+
+        try {
+            $driver = $this->db()->getAttribute(PDO::ATTR_DRIVER_NAME);
+            if ($driver === 'sqlite') {
+                $cols = $this->db()->query("PRAGMA table_info({$this->table})")->fetchAll(PDO::FETCH_COLUMN, 1);
+                if (is_array($cols) && !in_array('bullet_points', $cols, true)) {
+                    $this->db()->exec("ALTER TABLE {$this->table} ADD COLUMN bullet_points TEXT DEFAULT NULL");
+                }
+            } else {
+                $this->db()->exec("ALTER TABLE {$this->table} ADD COLUMN IF NOT EXISTS bullet_points TEXT DEFAULT NULL");
+            }
+        } catch (\Throwable $ignored) {
+        }
+    }
 
     public function getActive(): array
     {
@@ -63,8 +90,8 @@ class CourseRepository extends BaseRepository
 
     public function create(array $data): array
     {
-        $sql = "INSERT INTO {$this->table} (title, description, image_url, duration, mode, price, status, created_at, updated_at)
-                VALUES (:title, :description, :image_url, :duration, :mode, :price, :status, NOW(), NOW())
+        $sql = "INSERT INTO {$this->table} (title, description, image_url, duration, mode, price, bullet_points, status, created_at, updated_at)
+                VALUES (:title, :description, :image_url, :duration, :mode, :price, :bullet_points, :status, NOW(), NOW())
                 RETURNING *";
         $stmt = $this->db()->prepare($sql);
         $stmt->execute([
@@ -74,6 +101,7 @@ class CourseRepository extends BaseRepository
             ':duration' => $data['duration'],
             ':mode' => $data['mode'] ?? 'Classroom',
             ':price' => $data['price'] ?? null,
+            ':bullet_points' => !empty($data['bullet_points']) ? $data['bullet_points'] : null,
             ':status' => $data['status'] ?? 'active',
         ]);
         return $stmt->fetch(PDO::FETCH_ASSOC);
@@ -84,10 +112,10 @@ class CourseRepository extends BaseRepository
         $fields = [];
         $params = [':id' => $id];
 
-        foreach (['title', 'description', 'image_url', 'duration', 'mode', 'price', 'status'] as $field) {
+        foreach (['title', 'description', 'image_url', 'duration', 'mode', 'price', 'bullet_points', 'status'] as $field) {
             if (array_key_exists($field, $data)) {
                 $fields[] = "{$field} = :{$field}";
-                $params[":{$field}"] = $data[$field];
+                $params[":{$field}"] = ($field === 'bullet_points' && $data[$field] === '') ? null : $data[$field];
             }
         }
 

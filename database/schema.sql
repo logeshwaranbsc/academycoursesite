@@ -103,6 +103,7 @@ CREATE TABLE IF NOT EXISTS site_settings (
     instagram_url   TEXT            DEFAULT NULL,
     linkedin_url    TEXT            DEFAULT NULL,
     youtube_url     TEXT            DEFAULT NULL,
+    trust_strip_json TEXT           DEFAULT NULL,
     created_at      TIMESTAMPTZ     NOT NULL DEFAULT NOW(),
     updated_at      TIMESTAMPTZ     NOT NULL DEFAULT NOW()
 );
@@ -124,6 +125,7 @@ CREATE TABLE IF NOT EXISTS courses (
     mode        VARCHAR(100)    NOT NULL DEFAULT 'Classroom',
                                                         -- Classroom | Online | Hybrid
     price       VARCHAR(50)     DEFAULT NULL,           -- e.g. "15000" or "10000-15000"
+    bullet_points TEXT          DEFAULT NULL,
     status      VARCHAR(20)     NOT NULL DEFAULT 'active'
                     CONSTRAINT chk_courses_status CHECK (status IN ('active', 'inactive')),
     created_at  TIMESTAMPTZ     NOT NULL DEFAULT NOW(),

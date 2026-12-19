@@ -7,6 +7,47 @@ use PDO;
 class SettingsRepository extends BaseRepository
 {
     protected string $table = 'site_settings';
+    private static bool $schemaChecked = false;
+
+    public function __construct()
+    {
+        $this->ensureSchemaColumns();
+    }
+
+    private function ensureSchemaColumns(): void
+    {
+        if (self::$schemaChecked) {
+            return;
+        }
+        self::$schemaChecked = true;
+
+        try {
+            $driver = $this->db()->getAttribute(PDO::ATTR_DRIVER_NAME);
+            if ($driver === 'sqlite') {
+                $cols = $this->db()->query("PRAGMA table_info({$this->table})")->fetchAll(PDO::FETCH_COLUMN, 1);
+                if (is_array($cols) && !in_array('trust_strip_json', $cols, true)) {
+                    $this->db()->exec("ALTER TABLE {$this->table} ADD COLUMN trust_strip_json TEXT DEFAULT NULL");
+                }
+            } else {
+                $this->db()->exec("ALTER TABLE {$this->table} ADD COLUMN IF NOT EXISTS trust_strip_json TEXT DEFAULT NULL");
+            }
+        } catch (\Throwable $ignored) {
+        }
+    }
+
+    public static function defaultTrustStrip(): array
+    {
+        return [
+            'enabled' => true,
+            'cards' => [
+                ['show_stars' => true, 'title' => '4.9 / 5', 'subtitle' => '150+ Google reviews'],
+                ['show_stars' => false, 'title' => '1,200+', 'subtitle' => 'learners trained in Coimbatore'],
+                ['show_stars' => false, 'title' => '85+', 'subtitle' => 'companies hired our learners'],
+                ['show_stars' => false, 'title' => 'Since 2018', 'subtitle' => 'training in Coimbatore'],
+                ['show_stars' => false, 'title' => 'Udyam / MSME reg.', 'subtitle' => 'registered institute'],
+            ],
+        ];
+    }
 
     public function get(): array
     {
@@ -42,7 +83,7 @@ class SettingsRepository extends BaseRepository
 
         $allowed = [
             'academy_name', 'logo_url', 'email', 'phone', 'whatsapp', 'address',
-            'facebook_url', 'instagram_url', 'linkedin_url', 'youtube_url'
+            'facebook_url', 'instagram_url', 'linkedin_url', 'youtube_url', 'trust_strip_json'
         ];
 
         foreach ($allowed as $f) {

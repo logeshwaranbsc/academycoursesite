@@ -56,9 +56,26 @@ if ($limit !== null) {
                             <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 0.75rem; color: var(--color-navy);">
                                 <?= e($course['title']) ?>
                             </h3>
-                            <p style="font-size: 0.875rem; color: #4B5563; line-height: 1.7; margin-bottom: 1.25rem; flex: 1;">
+                            <?php
+                            $bulletLines = [];
+                            if (!empty($course['bullet_points'])) {
+                                $bulletLines = array_values(array_filter(
+                                    array_map('trim', preg_split('/\r\n|\r|\n/', (string)$course['bullet_points']) ?: []),
+                                    static fn(string $line): bool => $line !== ''
+                                ));
+                            }
+                            ?>
+                            <p style="font-size: 0.875rem; color: #4B5563; line-height: 1.7; margin-bottom: <?= !empty($bulletLines) ? '0.85rem' : '1.25rem' ?>; <?= empty($bulletLines) ? 'flex: 1;' : '' ?>">
                                 <?= e(mb_strimwidth(strip_tags($course['description']), 0, 120, '...')) ?>
                             </p>
+
+                            <?php if (!empty($bulletLines)): ?>
+                                <ul style="list-style-type: disc; padding-left: 1.2rem; margin: 0 0 1.25rem 0; color: #1F2937; font-size: 0.875rem; line-height: 1.65; flex: 1;">
+                                    <?php foreach ($bulletLines as $point): ?>
+                                        <li style="margin-bottom: 0.25rem;"><?= e($point) ?></li>
+                                    <?php endforeach; ?>
+                                </ul>
+                            <?php endif; ?>
 
                             <!-- Meta Details -->
                             <div class="flex items-center justify-between" style="padding-top: 1rem; border-top: 1px solid var(--color-gray-200); font-size: 0.8125rem; color: #6B7280; margin-bottom: 1.25rem;">
