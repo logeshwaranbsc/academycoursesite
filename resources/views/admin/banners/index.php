@@ -3,7 +3,135 @@
 $items = $pagination['data'] ?? [];
 $currentPage = $pagination['current_page'] ?? 1;
 $lastPage = $pagination['last_page'] ?? 1;
+
+$renderFormFields = static function (string $prefix = 'create'): void {
+    $idAttr = static fn(string $name): string => $prefix === 'edit' ? "id=\"edit-banner-{$name}\"" : '';
 ?>
+    <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 6px; padding: 1rem; margin-bottom: 1rem;">
+        <div style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--color-navy); margin-bottom: 0.75rem;">
+            Hero Copy
+        </div>
+
+        <div style="margin-bottom: 0.85rem;">
+            <label class="form-label">Eyebrow / Top Tag (Gold Uppercase)</label>
+            <input type="text" <?= $idAttr('eyebrow') ?> name="eyebrow" class="form-input" placeholder="e.g. DIGITAL MARKETING INSTITUTE IN COIMBATORE · AI-INTEGRATED">
+        </div>
+
+        <div style="margin-bottom: 0.85rem;">
+            <label class="form-label">Main Headline</label>
+            <input type="text" <?= $idAttr('title') ?> name="title" class="form-input" placeholder="e.g. Digital Marketing Institute in Coimbatore that trains you the way agencies work.">
+        </div>
+
+        <div>
+            <label class="form-label">Description</label>
+            <textarea <?= $idAttr('subtitle') ?> name="subtitle" rows="3" class="form-input" placeholder="Practical, project-based digital marketing training..."></textarea>
+        </div>
+    </div>
+
+    <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 6px; padding: 1rem; margin-bottom: 1rem;">
+        <div style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--color-navy); margin-bottom: 0.75rem;">
+            Action Buttons &amp; Link
+        </div>
+
+        <div class="grid grid-cols-2 gap-4" style="margin-bottom: 0.75rem;">
+            <div>
+                <label class="form-label">Primary Button Text (Yellow)</label>
+                <input type="text" <?= $idAttr('button-text') ?> name="button_text" class="form-input" placeholder="e.g. Book a free counselling call">
+            </div>
+            <div>
+                <label class="form-label">Primary Button Link</label>
+                <input type="text" <?= $idAttr('button-link') ?> name="button_link" class="form-input" placeholder="e.g. /contact or #enquiry">
+            </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4" style="margin-bottom: 0.75rem;">
+            <div>
+                <label class="form-label">Secondary Button Text (Outlined)</label>
+                <input type="text" <?= $idAttr('secondary-button-text') ?> name="secondary_button_text" class="form-input" placeholder="e.g. View the syllabus">
+            </div>
+            <div>
+                <label class="form-label">Secondary Button Link</label>
+                <input type="text" <?= $idAttr('secondary-button-link') ?> name="secondary_button_link" class="form-input" placeholder="e.g. /courses">
+            </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+            <div>
+                <label class="form-label">Text Link Label (with &rarr;)</label>
+                <input type="text" <?= $idAttr('tertiary-link-text') ?> name="tertiary_link_text" class="form-input" placeholder="e.g. Full course details">
+            </div>
+            <div>
+                <label class="form-label">Text Link URL</label>
+                <input type="text" <?= $idAttr('tertiary-link-url') ?> name="tertiary_link_url" class="form-input" placeholder="e.g. /courses">
+            </div>
+        </div>
+    </div>
+
+    <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 6px; padding: 1rem; margin-bottom: 1rem;">
+        <div style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--color-navy); margin-bottom: 0.75rem;">
+            Highlight Stat Cards (Right 2&times;2 Grid)
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+            <?php
+            $statPlaceholders = [
+                1 => ['3 + 1', 'months of training plus a supervised internship'],
+                2 => ['12', 'practical modules, website to reporting'],
+                3 => ['10+', 'portfolio projects built from real briefs'],
+                4 => ['3', 'modes: classroom, online and hybrid'],
+            ];
+            for ($i = 1; $i <= 4; $i++):
+                $valId = $prefix === 'edit' ? "id=\"edit-banner-stat-{$i}-value\"" : '';
+                $lblId = $prefix === 'edit' ? "id=\"edit-banner-stat-{$i}-label\"" : '';
+            ?>
+                <div style="background: #fff; border: 1px solid #E5E7EB; border-radius: 6px; padding: 0.75rem;">
+                    <div style="font-size: 0.7rem; font-weight: 600; color: #6B7280; margin-bottom: 0.4rem;">Card <?= $i ?></div>
+                    <input type="text" <?= $valId ?> name="stat_<?= $i ?>_value" class="form-input" placeholder="<?= $statPlaceholders[$i][0] ?>" style="margin-bottom: 0.4rem; padding: 0.4rem 0.6rem;">
+                    <input type="text" <?= $lblId ?> name="stat_<?= $i ?>_label" class="form-input" placeholder="<?= $statPlaceholders[$i][1] ?>" style="padding: 0.4rem 0.6rem; font-size: 0.8125rem;">
+                </div>
+            <?php endfor; ?>
+        </div>
+    </div>
+
+    <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 6px; padding: 1rem; margin-bottom: 1rem;">
+        <div style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--color-navy); margin-bottom: 0.5rem;">
+            Background Media (Optional — leave blank for solid Dark Navy hero)
+        </div>
+
+        <div style="margin-bottom: 0.75rem;">
+            <label class="form-label"><?= $prefix === 'edit' ? 'Replace Image or Video File (Optional)' : 'Upload Image or Video (MP4 / WebM)' ?></label>
+            <input type="file" name="image" accept="image/*,video/mp4,video/webm,video/quicktime" class="form-input" data-preview="<?= $prefix ?>-banner-preview">
+            <img id="<?= $prefix ?>-banner-preview" src="" alt="Preview" style="display:none; width: 100%; height: 110px; object-fit: cover; margin-top: 0.5rem; border-radius: 4px;">
+        </div>
+
+        <div>
+            <label class="form-label">OR Cloudinary Image / Video URL</label>
+            <input type="url" <?= $idAttr('media-url') ?> name="media_url" class="form-input" placeholder="https://res.cloudinary.com/.../banner.jpg or .mp4">
+        </div>
+
+        <?php if ($prefix === 'edit'): ?>
+            <label id="edit-banner-clear-wrap" style="display:none; align-items: center; gap: 0.5rem; margin-top: 0.6rem; font-size: 0.8125rem; color: #B91C1C; cursor: pointer;">
+                <input type="checkbox" id="edit-banner-clear-image" name="clear_image" value="1">
+                Remove current background image/video (use Dark Navy background)
+            </label>
+        <?php endif; ?>
+    </div>
+
+    <div class="grid grid-cols-2 gap-4" style="margin-bottom: 1.5rem;">
+        <div>
+            <label class="form-label">Display Order</label>
+            <input type="number" <?= $idAttr('order') ?> name="display_order" class="form-input" value="0">
+        </div>
+        <div>
+            <label class="form-label">Status</label>
+            <select <?= $idAttr('status') ?> name="status" class="form-input">
+                <option value="active">Active</option>
+                <option value="inactive">Inactive</option>
+            </select>
+        </div>
+    </div>
+<?php }; ?>
+
 <div>
     <!-- Top Action Bar -->
     <div class="flex items-center justify-between gap-4 flex-wrap" style="margin-bottom: 1.5rem;">
@@ -25,9 +153,9 @@ $lastPage = $pagination['last_page'] ?? 1;
         <table class="data-table">
             <thead>
                 <tr>
-                    <th style="width: 80px;">Banner</th>
-                    <th>Title & Subtitle</th>
-                    <th>CTA Button</th>
+                    <th style="width: 80px;">Preview</th>
+                    <th>Headline &amp; Content</th>
+                    <th>CTAs &amp; Stats</th>
                     <th>Order</th>
                     <th>Status</th>
                     <th style="text-align: right;">Actions</th>
@@ -35,30 +163,52 @@ $lastPage = $pagination['last_page'] ?? 1;
             </thead>
             <tbody>
                 <?php if (!empty($items)): ?>
-                    <?php foreach ($items as $item): ?>
+                    <?php foreach ($items as $item):
+                        $content = !empty($item['content_json']) ? (json_decode((string)$item['content_json'], true) ?: []) : [];
+                        $statCount = is_array($content['stats'] ?? null) ? count($content['stats']) : 0;
+                    ?>
                         <tr>
                             <td>
                                 <?php if (!empty($item['image_url'])):
                                     $ext = strtolower(pathinfo(parse_url($item['image_url'], PHP_URL_PATH) ?? $item['image_url'], PATHINFO_EXTENSION));
                                     if (in_array($ext, ['mp4', 'webm', 'mov', 'm4v'], true) || str_contains($item['image_url'], '/video/upload/')):
                                 ?>
-                                    <video src="<?= upload_url($item['image_url']) ?>" muted playsinline style="width: 70px; height: 40px; object-fit: cover; border-radius: 4px;"></video>
+                                    <video src="<?= upload_url($item['image_url']) ?>" muted playsinline style="width: 70px; height: 42px; object-fit: cover; border-radius: 4px;"></video>
                                 <?php else: ?>
-                                    <img src="<?= upload_url($item['image_url']) ?>" alt="Banner" style="width: 70px; height: 40px; object-fit: cover; border-radius: 4px;">
-                                <?php endif; endif; ?>
+                                    <img src="<?= upload_url($item['image_url']) ?>" alt="Banner" style="width: 70px; height: 42px; object-fit: cover; border-radius: 4px;">
+                                <?php endif; ?>
+                                <?php else: ?>
+                                    <div style="width: 70px; height: 42px; border-radius: 4px; background: linear-gradient(135deg, #0b1437 0%, #15214d 100%); border: 1px solid #1e2d5f; display: flex; align-items: center; justify-content: center; color: #f5a623; font-size: 0.65rem; font-weight: 700;">
+                                        NAVY
+                                    </div>
+                                <?php endif; ?>
                             </td>
                             <td>
-                                <strong><?= e($item['title'] ?: 'Untitled Banner') ?></strong>
+                                <?php if (!empty($content['eyebrow'])): ?>
+                                    <div style="font-size: 0.6875rem; font-weight: 700; color: #B45309; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.15rem;">
+                                        <?= e(mb_strimwidth($content['eyebrow'], 0, 55, '...')) ?>
+                                    </div>
+                                <?php endif; ?>
+                                <strong><?= e($item['title'] ?: 'Untitled Hero') ?></strong>
                                 <?php if (!empty($item['subtitle'])): ?>
-                                    <div style="font-size: 0.75rem; color: #6B7280;"><?= e(mb_strimwidth($item['subtitle'], 0, 60, '...')) ?></div>
+                                    <div style="font-size: 0.75rem; color: #6B7280;"><?= e(mb_strimwidth($item['subtitle'], 0, 70, '...')) ?></div>
                                 <?php endif; ?>
                             </td>
                             <td>
-                                <?php if (!empty($item['button_text'])): ?>
-                                    <span class="badge-gold"><?= e($item['button_text']) ?></span>
-                                <?php else: ?>
-                                    <span style="color: #9CA3AF; font-size: 0.75rem;">None</span>
-                                <?php endif; ?>
+                                <div style="display: flex; flex-wrap: wrap; gap: 0.25rem; align-items: center;">
+                                    <?php if (!empty($item['button_text'])): ?>
+                                        <span class="badge-gold"><?= e($item['button_text']) ?></span>
+                                    <?php endif; ?>
+                                    <?php if (!empty($content['secondary_button_text'])): ?>
+                                        <span class="status-badge" style="background: #E0E7FF; color: #1E3A8A;"><?= e($content['secondary_button_text']) ?></span>
+                                    <?php endif; ?>
+                                    <?php if ($statCount > 0): ?>
+                                        <span class="status-badge" style="background: #F3F4F6; color: #374151;"><?= $statCount ?> Stats</span>
+                                    <?php endif; ?>
+                                    <?php if (empty($item['button_text']) && empty($content['secondary_button_text']) && $statCount === 0): ?>
+                                        <span style="color: #9CA3AF; font-size: 0.75rem;">None</span>
+                                    <?php endif; ?>
+                                </div>
                             </td>
                             <td><?= (int)$item['display_order'] ?></td>
                             <td>
@@ -109,60 +259,19 @@ $lastPage = $pagination['last_page'] ?? 1;
 
 <!-- Create Modal -->
 <div id="create-banner-modal" class="modal-backdrop">
-    <div class="modal-box" style="padding: 2rem;">
+    <div class="modal-box" style="padding: 2rem; max-width: 760px; width: 95%; max-height: 90vh; overflow-y: auto;">
         <div class="flex items-center justify-between" style="margin-bottom: 1.5rem;">
-            <h3 style="margin: 0; font-size: 1.25rem; color: var(--color-navy);">Add Hero Banner</h3>
+            <h3 style="margin: 0; font-size: 1.25rem; color: var(--color-navy);">Add Hero Section Content</h3>
             <button type="button" onclick="closeModal('create-banner-modal')" style="background:none; border:none; font-size: 1.5rem; cursor:pointer;">&times;</button>
         </div>
 
         <form action="<?= base_url('admin/banners') ?>" method="POST" enctype="multipart/form-data">
             <?= csrf_field() ?>
-
-            <div style="margin-bottom: 1rem;">
-                <label class="form-label">Upload Image or Video (MP4 / WebM)</label>
-                <input type="file" name="image" accept="image/*,video/mp4,video/webm,video/quicktime" class="form-input" data-preview="create-banner-preview">
-                <img id="create-banner-preview" src="" alt="Preview" style="display:none; width: 100%; height: 120px; object-fit: cover; margin-top: 0.5rem; border-radius: 4px;">
-            </div>
-
-            <div style="margin-bottom: 1rem;">
-                <label class="form-label">OR Cloudinary Image / Video URL</label>
-                <input type="url" name="media_url" class="form-input" placeholder="https://res.cloudinary.com/.../banner.jpg or .mp4">
-                <small style="color: #6B7280; font-size: 0.75rem;">Provide either a file upload above or a Cloudinary URL.</small>
-            </div>
-
-            <div style="margin-bottom: 1rem;">
-                <label class="form-label">Banner Label (Optional, for admin reference)</label>
-                <input type="text" name="title" class="form-input" placeholder="e.g. Main Admissions Banner">
-            </div>
-
-            <div class="grid grid-cols-2 gap-4" style="margin-bottom: 1rem;">
-                <div>
-                    <label class="form-label">Button Text</label>
-                    <input type="text" name="button_text" class="form-input" placeholder="e.g. Explore Courses">
-                </div>
-                <div>
-                    <label class="form-label">Button Link</label>
-                    <input type="text" name="button_link" class="form-input" placeholder="e.g. /courses">
-                </div>
-            </div>
-
-            <div class="grid grid-cols-2 gap-4" style="margin-bottom: 1.5rem;">
-                <div>
-                    <label class="form-label">Display Order</label>
-                    <input type="number" name="display_order" class="form-input" value="0">
-                </div>
-                <div>
-                    <label class="form-label">Status</label>
-                    <select name="status" class="form-input">
-                        <option value="active">Active</option>
-                        <option value="inactive">Inactive</option>
-                    </select>
-                </div>
-            </div>
+            <?php $renderFormFields('create'); ?>
 
             <div class="flex items-center justify-end gap-3">
                 <button type="button" onclick="closeModal('create-banner-modal')" class="btn-outline btn-sm">Cancel</button>
-                <button type="submit" class="btn-primary btn-sm">Save Banner</button>
+                <button type="submit" class="btn-primary btn-sm">Save Hero Banner</button>
             </div>
         </form>
     </div>
@@ -170,60 +279,19 @@ $lastPage = $pagination['last_page'] ?? 1;
 
 <!-- Edit Modal -->
 <div id="edit-banner-modal" class="modal-backdrop">
-    <div class="modal-box" style="padding: 2rem;">
+    <div class="modal-box" style="padding: 2rem; max-width: 760px; width: 95%; max-height: 90vh; overflow-y: auto;">
         <div class="flex items-center justify-between" style="margin-bottom: 1.5rem;">
-            <h3 style="margin: 0; font-size: 1.25rem; color: var(--color-navy);">Edit Hero Banner</h3>
+            <h3 style="margin: 0; font-size: 1.25rem; color: var(--color-navy);">Edit Hero Section Content</h3>
             <button type="button" onclick="closeModal('edit-banner-modal')" style="background:none; border:none; font-size: 1.5rem; cursor:pointer;">&times;</button>
         </div>
 
         <form id="edit-banner-form" method="POST" enctype="multipart/form-data">
             <?= csrf_field() ?>
-
-            <div style="margin-bottom: 1rem;">
-                <label class="form-label">Replace Image or Video File (Optional)</label>
-                <input type="file" name="image" accept="image/*,video/mp4,video/webm,video/quicktime" class="form-input" data-preview="edit-banner-preview">
-                <img id="edit-banner-preview" src="" alt="Current Banner" style="width: 100%; height: 120px; object-fit: cover; margin-top: 0.5rem; border-radius: 4px;">
-            </div>
-
-            <div style="margin-bottom: 1rem;">
-                <label class="form-label">OR Cloudinary Image / Video URL (Optional)</label>
-                <input type="url" id="edit-banner-media-url" name="media_url" class="form-input" placeholder="https://res.cloudinary.com/.../banner.jpg or .mp4">
-            </div>
-
-            <div style="margin-bottom: 1rem;">
-                <label class="form-label">Banner Label (Optional)</label>
-                <input type="text" id="edit-banner-title" name="title" class="form-input">
-                <input type="hidden" id="edit-banner-subtitle" name="subtitle" value="">
-            </div>
-
-            <div class="grid grid-cols-2 gap-4" style="margin-bottom: 1rem;">
-                <div>
-                    <label class="form-label">Button Text</label>
-                    <input type="text" id="edit-banner-button-text" name="button_text" class="form-input">
-                </div>
-                <div>
-                    <label class="form-label">Button Link</label>
-                    <input type="text" id="edit-banner-button-link" name="button_link" class="form-input">
-                </div>
-            </div>
-
-            <div class="grid grid-cols-2 gap-4" style="margin-bottom: 1.5rem;">
-                <div>
-                    <label class="form-label">Display Order</label>
-                    <input type="number" id="edit-banner-order" name="display_order" class="form-input">
-                </div>
-                <div>
-                    <label class="form-label">Status</label>
-                    <select id="edit-banner-status" name="status" class="form-input">
-                        <option value="active">Active</option>
-                        <option value="inactive">Inactive</option>
-                    </select>
-                </div>
-            </div>
+            <?php $renderFormFields('edit'); ?>
 
             <div class="flex items-center justify-end gap-3">
                 <button type="button" onclick="closeModal('edit-banner-modal')" class="btn-outline btn-sm">Cancel</button>
-                <button type="submit" class="btn-primary btn-sm">Update Banner</button>
+                <button type="submit" class="btn-primary btn-sm">Update Hero Banner</button>
             </div>
         </form>
     </div>
@@ -234,10 +302,32 @@ function editBanner(item) {
     const form = document.getElementById('edit-banner-form');
     form.action = '<?= base_url("admin/banners") ?>/' + item.id;
 
+    let content = {};
+    if (item.content_json) {
+        try {
+            content = typeof item.content_json === 'string' ? JSON.parse(item.content_json) : item.content_json;
+        } catch (e) {
+            content = {};
+        }
+    }
+
+    document.getElementById('edit-banner-eyebrow').value = content.eyebrow || '';
     document.getElementById('edit-banner-title').value = item.title || '';
     document.getElementById('edit-banner-subtitle').value = item.subtitle || '';
     document.getElementById('edit-banner-button-text').value = item.button_text || '';
     document.getElementById('edit-banner-button-link').value = item.button_link || '';
+    document.getElementById('edit-banner-secondary-button-text').value = content.secondary_button_text || '';
+    document.getElementById('edit-banner-secondary-button-link').value = content.secondary_button_link || '';
+    document.getElementById('edit-banner-tertiary-link-text').value = content.tertiary_link_text || '';
+    document.getElementById('edit-banner-tertiary-link-url').value = content.tertiary_link_url || '';
+
+    const stats = Array.isArray(content.stats) ? content.stats : [];
+    for (let i = 1; i <= 4; i++) {
+        const stat = stats[i - 1] || {};
+        document.getElementById('edit-banner-stat-' + i + '-value').value = stat.value || '';
+        document.getElementById('edit-banner-stat-' + i + '-label').value = stat.label || '';
+    }
+
     document.getElementById('edit-banner-order').value = item.display_order || 0;
     document.getElementById('edit-banner-status').value = item.status || 'active';
 
@@ -247,11 +337,17 @@ function editBanner(item) {
     }
 
     const prev = document.getElementById('edit-banner-preview');
+    const clearWrap = document.getElementById('edit-banner-clear-wrap');
+    const clearCheckbox = document.getElementById('edit-banner-clear-image');
+    if (clearCheckbox) clearCheckbox.checked = false;
+
     if (item.image_url) {
         prev.src = /^https?:\/\//i.test(item.image_url) ? item.image_url : '<?= base_url() ?>/' + item.image_url.replace(/^\//, '');
         prev.style.display = 'block';
+        if (clearWrap) clearWrap.style.display = 'flex';
     } else {
         prev.style.display = 'none';
+        if (clearWrap) clearWrap.style.display = 'none';
     }
 
     openModal('edit-banner-modal');

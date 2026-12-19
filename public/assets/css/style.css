@@ -455,26 +455,28 @@ textarea {
 /* ── Hero Slider ── */
 .hero-slider {
   position: relative;
-  min-height: 85vh;
+  min-height: 76vh;
   display: flex;
   flex-direction: column;
   justify-content: center;
   overflow: hidden;
-  background-color: #030712;
+  background-color: #0b1437;
 }
 
 .hero-slide {
   position: absolute;
   inset: 0;
   opacity: 0;
-  transition: opacity 1s ease-in-out;
+  transition: opacity 0.8s ease-in-out;
   pointer-events: none;
   display: flex;
   flex-direction: column;
   justify-content: center;
+  min-height: 76vh;
 }
 
 .hero-slide.active {
+  position: relative;
   opacity: 1;
   pointer-events: auto;
 }
@@ -488,11 +490,166 @@ textarea {
   z-index: 1;
 }
 
+.hero-navy-bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 80% 20%, rgba(30, 49, 112, 0.45) 0%, transparent 55%),
+              linear-gradient(135deg, #0b1437 0%, #09102c 100%);
+  z-index: 1;
+}
+
 .hero-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to right, rgba(3, 7, 18, 0.92) 0%, rgba(3, 7, 18, 0.75) 55%, rgba(3, 7, 18, 0.4) 100%);
+  background: linear-gradient(to right, rgba(9, 16, 44, 0.94) 0%, rgba(9, 16, 44, 0.82) 55%, rgba(9, 16, 44, 0.65) 100%);
   z-index: 10;
+}
+
+.hero-content-wrap {
+  position: relative;
+  z-index: 20;
+  padding-top: 4rem;
+  padding-bottom: 4rem;
+  width: 100%;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+  gap: 3rem;
+  align-items: center;
+}
+
+.hero-grid-single {
+  grid-template-columns: 1fr;
+  max-width: 780px;
+}
+
+.hero-eyebrow {
+  color: #f5a623;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.hero-headline {
+  color: #ffffff;
+  font-size: clamp(2.1rem, 4.1vw, 3.35rem);
+  font-weight: 700;
+  line-height: 1.12;
+  margin: 0 0 1.35rem 0;
+  letter-spacing: -0.02em;
+}
+
+.hero-description {
+  color: #cbd5e1;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  margin: 0 0 2rem 0;
+  max-width: 600px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.25rem;
+}
+
+.hero-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f5a623;
+  color: #0b1437;
+  font-weight: 700;
+  font-size: 0.9375rem;
+  line-height: 1.25;
+  padding: 0.875rem 1.5rem;
+  min-height: 48px;
+  border: 1.5px solid transparent;
+  border-radius: 10px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.hero-btn-primary:hover {
+  background-color: #ffb63b;
+  transform: translateY(-1px);
+}
+
+.hero-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  line-height: 1.25;
+  padding: 0.875rem 1.5rem;
+  min-height: 48px;
+  border: 1.5px solid rgba(255, 255, 255, 0.75);
+  border-radius: 10px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.hero-btn-secondary:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+  border-color: #ffffff;
+}
+
+.hero-text-link {
+  color: #f5a623;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.hero-text-link:hover {
+  color: #ffc259;
+  text-decoration: underline;
+}
+
+.hero-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.125rem;
+}
+
+.hero-stat-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 1.5rem 1.35rem;
+  backdrop-filter: blur(6px);
+}
+
+.hero-stat-value {
+  color: #f5a623;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.15;
+  margin-bottom: 0.5rem;
+}
+
+.hero-stat-label {
+  color: #cbd5e1;
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+@media (max-width: 960px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+  }
 }
 
 /* ── Admin Layout ── */
@@ -1721,8 +1878,22 @@ main > div[style*="background-color: var(--color-navy)"] {
     padding: 3rem 0;
   }
 
-  .hero-slider {
-    min-height: 55vh;
+  .hero-slider,
+  .hero-slide {
+    min-height: auto;
+  }
+
+  .hero-content-wrap {
+    padding-top: 2.75rem;
+    padding-bottom: 2.75rem;
+  }
+
+  .hero-stats-grid {
+    gap: 0.85rem;
+  }
+
+  .hero-stat-card {
+    padding: 1.15rem 1rem;
   }
 
   .hero-slider #hero-prev,

@@ -164,7 +164,7 @@
     if (tag) tl.from(tag, { y: 20, opacity: 0, duration: .8 }, 0);
     if (words.length) tl.from(words, { yPercent: 115, rotate: 4, duration: 1.2, stagger: .07 }, .1);
     if (sub.length) tl.from(sub, { y: 30, opacity: 0, duration: 1, stagger: .1 }, .5);
-    if (btns.length) tl.from(btns, { y: 30, opacity: 0, scale: .94, duration: .9, stagger: .12 }, .7);
+    if (btns.length) tl.from(btns, { y: 30, opacity: 0, scale: .94, duration: .9, stagger: .12, clearProps: 'transform,opacity' }, .7);
 
     // background parallax + slow zoom
     const bg = $('img, [class*="bg"], video', activeSlide);
@@ -283,7 +283,7 @@
   function buttons() {
     $$(SELECTORS.buttons).forEach(btn => {
       btn.classList.add('dt-shine');
-      if (isTouch) return;
+      if (isTouch || btn.closest('.hero-actions')) return;
       const xTo = gsap.quickTo(btn, 'x', { duration: .5, ease: 'power3.out' });
       const yTo = gsap.quickTo(btn, 'y', { duration: .5, ease: 'power3.out' });
       btn.addEventListener('mousemove', e => {

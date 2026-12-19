@@ -277,9 +277,10 @@ CREATE TABLE IF NOT EXISTS hero_banners (
     id              BIGSERIAL       PRIMARY KEY,
     title           VARCHAR(255)    DEFAULT NULL,
     subtitle        TEXT            DEFAULT NULL,
-    image_url       TEXT            NOT NULL,
+    image_url       TEXT            NOT NULL DEFAULT '',
     button_text     VARCHAR(255)    DEFAULT NULL,
     button_link     VARCHAR(255)    DEFAULT NULL,
+    content_json    TEXT            DEFAULT NULL,
     status          VARCHAR(20)     NOT NULL DEFAULT 'active'
                         CONSTRAINT chk_hero_status CHECK (status IN ('active', 'inactive')),
     display_order   INTEGER         NOT NULL DEFAULT 0,

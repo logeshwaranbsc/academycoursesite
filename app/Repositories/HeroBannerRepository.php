@@ -7,6 +7,33 @@ use PDO;
 class HeroBannerRepository extends BaseRepository
 {
     protected string $table = 'hero_banners';
+    private static bool $schemaChecked = false;
+
+    public function __construct()
+    {
+        $this->ensureSchemaColumns();
+    }
+
+    private function ensureSchemaColumns(): void
+    {
+        if (self::$schemaChecked) {
+            return;
+        }
+        self::$schemaChecked = true;
+
+        try {
+            $driver = $this->db()->getAttribute(PDO::ATTR_DRIVER_NAME);
+            if ($driver === 'sqlite') {
+                $cols = $this->db()->query("PRAGMA table_info({$this->table})")->fetchAll(PDO::FETCH_COLUMN, 1);
+                if (is_array($cols) && !in_array('content_json', $cols, true)) {
+                    $this->db()->exec("ALTER TABLE {$this->table} ADD COLUMN content_json TEXT DEFAULT NULL");
+                }
+            } else {
+                $this->db()->exec("ALTER TABLE {$this->table} ADD COLUMN IF NOT EXISTS content_json TEXT DEFAULT NULL");
+            }
+        } catch (\Throwable $ignored) {
+        }
+    }
 
     public function getActive(): array
     {
@@ -53,16 +80,17 @@ class HeroBannerRepository extends BaseRepository
 
     public function create(array $data): array
     {
-        $sql = "INSERT INTO {$this->table} (title, subtitle, image_url, button_text, button_link, status, display_order, created_at, updated_at)
-                VALUES (:title, :subtitle, :image_url, :button_text, :button_link, :status, :display_order, NOW(), NOW())
+        $sql = "INSERT INTO {$this->table} (title, subtitle, image_url, button_text, button_link, content_json, status, display_order, created_at, updated_at)
+                VALUES (:title, :subtitle, :image_url, :button_text, :button_link, :content_json, :status, :display_order, NOW(), NOW())
                 RETURNING *";
         $stmt = $this->db()->prepare($sql);
         $stmt->execute([
             ':title' => !empty($data['title']) ? $data['title'] : null,
             ':subtitle' => !empty($data['subtitle']) ? $data['subtitle'] : null,
-            ':image_url' => $data['image_url'],
+            ':image_url' => $data['image_url'] ?? '',
             ':button_text' => !empty($data['button_text']) ? $data['button_text'] : null,
             ':button_link' => !empty($data['button_link']) ? $data['button_link'] : null,
+            ':content_json' => !empty($data['content_json']) ? $data['content_json'] : null,
             ':status' => $data['status'] ?? 'active',
             ':display_order' => (int)($data['display_order'] ?? 0),
         ]);
@@ -81,10 +109,10 @@ class HeroBannerRepository extends BaseRepository
         $fields = [];
         $params = [':id' => $id];
 
-        foreach (['title', 'subtitle', 'image_url', 'button_text', 'button_link', 'status', 'display_order'] as $field) {
+        foreach (['title', 'subtitle', 'image_url', 'button_text', 'button_link', 'content_json', 'status', 'display_order'] as $field) {
             if (array_key_exists($field, $data)) {
                 $fields[] = "{$field} = :{$field}";
-                $params[":{$field}"] = ($data[$field] === '' && in_array($field, ['title', 'subtitle', 'button_text', 'button_link'], true)) ? null : $data[$field];
+                $params[":{$field}"] = ($data[$field] === '' && in_array($field, ['title', 'subtitle', 'button_text', 'button_link', 'content_json'], true)) ? null : $data[$field];
             }
         }
 

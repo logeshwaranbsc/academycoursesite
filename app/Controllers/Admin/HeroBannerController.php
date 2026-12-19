@@ -42,14 +42,7 @@ class HeroBannerController
     public function store(Request $request): Response
     {
         $validator = new ValidationService();
-        $data = [
-            'title' => trim((string)$request->input('title')),
-            'subtitle' => trim((string)$request->input('subtitle')),
-            'button_text' => trim((string)$request->input('button_text')),
-            'button_link' => trim((string)$request->input('button_link')),
-            'display_order' => (int)$request->input('display_order', 0),
-            'status' => in_array($request->input('status'), ['active', 'inactive'], true) ? $request->input('status') : 'active',
-        ];
+        $data = $this->extractHeroPayload($request);
 
         if (!$validator->validate($data, [
             'title' => 'max:255',
@@ -101,12 +94,7 @@ class HeroBannerController
             }
             $data['image_url'] = $mediaUrl;
         } else {
-            $msg = 'Please upload a banner image/video or provide a Cloudinary URL.';
-            if ($request->isAjax()) {
-                return Response::json(['error' => $msg], 422);
-            }
-            flash('error', $msg, 'error');
-            return Response::redirect('/admin/banners');
+            $data['image_url'] = '';
         }
 
         $banner = $this->repo->create($data);
@@ -132,14 +120,7 @@ class HeroBannerController
         }
 
         $validator = new ValidationService();
-        $data = [
-            'title' => trim((string)$request->input('title')),
-            'subtitle' => trim((string)$request->input('subtitle')),
-            'button_text' => trim((string)$request->input('button_text')),
-            'button_link' => trim((string)$request->input('button_link')),
-            'display_order' => (int)$request->input('display_order', 0),
-            'status' => in_array($request->input('status'), ['active', 'inactive'], true) ? $request->input('status') : 'active',
-        ];
+        $data = $this->extractHeroPayload($request);
 
         if (!$validator->validate($data, [
             'title' => 'max:255',
@@ -192,6 +173,11 @@ class HeroBannerController
                 return Response::redirect('/admin/banners');
             }
             $data['image_url'] = $mediaUrl;
+        } elseif ($request->input('clear_image') === '1') {
+            if (!empty($banner['image_url'])) {
+                $this->uploadService->delete($banner['image_url']);
+            }
+            $data['image_url'] = '';
         }
 
         $updated = $this->repo->update($id, $data);
@@ -231,6 +217,50 @@ class HeroBannerController
 
         flash('success', "Banner status changed to {$newStatus}.");
         return Response::redirect('/admin/banners');
+    }
+
+    /**
+     * Extract core banner fields and structured hero content JSON from the request.
+     */
+    private function extractHeroPayload(Request $request): array
+    {
+        $stats = [];
+        for ($i = 1; $i <= 4; $i++) {
+            $val = trim((string)$request->input("stat_{$i}_value"));
+            $lbl = trim((string)$request->input("stat_{$i}_label"));
+            if ($val !== '' || $lbl !== '') {
+                $stats[] = [
+                    'value' => $val,
+                    'label' => $lbl,
+                ];
+            }
+        }
+
+        $content = [
+            'eyebrow' => trim((string)$request->input('eyebrow')),
+            'secondary_button_text' => trim((string)$request->input('secondary_button_text')),
+            'secondary_button_link' => trim((string)$request->input('secondary_button_link')),
+            'tertiary_link_text' => trim((string)$request->input('tertiary_link_text')),
+            'tertiary_link_url' => trim((string)$request->input('tertiary_link_url')),
+            'stats' => $stats,
+        ];
+
+        $hasRichContent = $content['eyebrow'] !== ''
+            || $content['secondary_button_text'] !== ''
+            || $content['secondary_button_link'] !== ''
+            || $content['tertiary_link_text'] !== ''
+            || $content['tertiary_link_url'] !== ''
+            || !empty($content['stats']);
+
+        return [
+            'title' => trim((string)$request->input('title')),
+            'subtitle' => trim((string)$request->input('subtitle')),
+            'button_text' => trim((string)$request->input('button_text')),
+            'button_link' => trim((string)$request->input('button_link')),
+            'content_json' => $hasRichContent ? json_encode($content, JSON_UNESCAPED_UNICODE) : '',
+            'display_order' => (int)$request->input('display_order', 0),
+            'status' => in_array($request->input('status'), ['active', 'inactive'], true) ? $request->input('status') : 'active',
+        ];
     }
 
     /**
