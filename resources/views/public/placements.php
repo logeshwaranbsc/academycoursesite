@@ -19,8 +19,5 @@ use App\Core\View;
     'showAllLink' => false,
 ]) ?>
 
-<!-- Why Choose Us -->
-<?= View::component('why-choose-us') ?>
-
 <!-- Enquiry Section -->
 <?= View::component('enquiry-form', ['courses' => $courses]) ?>

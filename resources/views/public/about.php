@@ -79,8 +79,5 @@ use App\Core\View;
 <!-- Highlights Pillars -->
 <?= View::component('highlights') ?>
 
-<!-- Why Choose Us -->
-<?= View::component('why-choose-us') ?>
-
 <!-- Enquiry Section -->
 <?= View::component('enquiry-form', ['courses' => $courses ?? []]) ?>
