@@ -1019,6 +1019,84 @@ textarea {
   }
 }
 
+/* ── About Page: Our Story Section ── */
+.story-section {
+  background-color: #ffffff;
+  padding: 4.5rem 0;
+  border-top: 1px solid #f1f5f9;
+}
+
+.story-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+  gap: 3.5rem;
+  align-items: center;
+}
+
+.story-eyebrow {
+  color: #1d4ed8;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 0.55rem;
+}
+
+.story-heading {
+  color: #0b1437;
+  font-family: var(--font-heading);
+  font-size: clamp(1.75rem, 3vw, 2.35rem);
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0 0 1.5rem 0;
+}
+
+.story-paragraphs {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.story-paragraphs p {
+  color: #4b5563;
+  font-size: 0.96875rem;
+  line-height: 1.75;
+  margin: 0;
+}
+
+.story-photo {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 16px;
+  display: block;
+  box-shadow: 0 12px 32px rgba(11, 20, 55, 0.08);
+}
+
+.story-photo-placeholder {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 16px;
+  background-color: #e6eaf5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #4b5563;
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+@media (max-width: 960px) {
+  .story-section {
+    padding: 3.25rem 0;
+  }
+
+  .story-grid {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+  }
+}
+
 /* ── Admin Layout ── */
 .admin-wrapper {
   display: flex;

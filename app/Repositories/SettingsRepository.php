@@ -34,10 +34,14 @@ class SettingsRepository extends BaseRepository
                 if (is_array($cols) && !in_array('founder_json', $cols, true)) {
                     $this->db()->exec("ALTER TABLE {$this->table} ADD COLUMN founder_json TEXT DEFAULT NULL");
                 }
+                if (is_array($cols) && !in_array('about_story_json', $cols, true)) {
+                    $this->db()->exec("ALTER TABLE {$this->table} ADD COLUMN about_story_json TEXT DEFAULT NULL");
+                }
             } else {
                 $this->db()->exec("ALTER TABLE {$this->table} ADD COLUMN IF NOT EXISTS trust_strip_json TEXT DEFAULT NULL");
                 $this->db()->exec("ALTER TABLE {$this->table} ADD COLUMN IF NOT EXISTS reviews_summary_json TEXT DEFAULT NULL");
                 $this->db()->exec("ALTER TABLE {$this->table} ADD COLUMN IF NOT EXISTS founder_json TEXT DEFAULT NULL");
+                $this->db()->exec("ALTER TABLE {$this->table} ADD COLUMN IF NOT EXISTS about_story_json TEXT DEFAULT NULL");
             }
         } catch (\Throwable $ignored) {
         }
@@ -84,6 +88,17 @@ class SettingsRepository extends BaseRepository
         ];
     }
 
+    public static function defaultStory(): array
+    {
+        return [
+            'enabled' => true,
+            'eyebrow' => 'OUR STORY',
+            'heading' => 'Started to close the gap between courses and jobs',
+            'image_url' => '',
+            'content' => "Digital Teenz Academy began in 2018 in Coimbatore when our founder saw the same problem again and again: students finished courses with certificates, but couldn't build a website, run a campaign or explain a report when an employer asked.\n\nSo we built a different kind of classroom. Every module starts with a business brief from the kind of clients you'll meet in Coimbatore – a textile showroom in Gandhipuram, a pump manufacturer in Ganapathy, a dental clinic in RS Puram, a café in Peelamedu – and ends with work you deliver, get reviewed on and keep in your portfolio.\n\nToday we train learners at our Coimbatore centre and live online, in English with Tamil support, and we add AI tools to every part of the course so our learners work faster without cutting corners.",
+        ];
+    }
+
     public function get(): array
     {
         $stmt = $this->db()->query("SELECT * FROM {$this->table} WHERE id = 1 LIMIT 1");
@@ -118,7 +133,7 @@ class SettingsRepository extends BaseRepository
 
         $allowed = [
             'academy_name', 'logo_url', 'email', 'phone', 'whatsapp', 'address',
-            'facebook_url', 'instagram_url', 'linkedin_url', 'youtube_url', 'trust_strip_json', 'reviews_summary_json', 'founder_json'
+            'facebook_url', 'instagram_url', 'linkedin_url', 'youtube_url', 'trust_strip_json', 'reviews_summary_json', 'founder_json', 'about_story_json'
         ];
 
         foreach ($allowed as $f) {

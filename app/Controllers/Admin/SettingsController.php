@@ -142,6 +142,37 @@ class SettingsController
             'talk_url' => trim((string)$request->input('founder_talk_url')),
         ], JSON_UNESCAPED_UNICODE);
 
+        $currentStory = !empty($current['about_story_json'])
+            ? (json_decode((string)$current['about_story_json'], true) ?: SettingsRepository::defaultStory())
+            : SettingsRepository::defaultStory();
+        $storyImageUrl = (string)($currentStory['image_url'] ?? SettingsRepository::defaultStory()['image_url']);
+
+        if ($request->hasFile('story_image')) {
+            try {
+                $prevToDelete = ($storyImageUrl !== '' && $storyImageUrl !== SettingsRepository::defaultStory()['image_url']) ? $storyImageUrl : null;
+                $storyImageUrl = $this->uploadService->replace($request->file('story_image'), 'settings', $prevToDelete);
+            } catch (\Exception $e) {
+                if ($request->isAjax()) {
+                    return Response::json(['error' => $e->getMessage()], 422);
+                }
+                flash('error', $e->getMessage(), 'error');
+                return Response::redirect('/admin/settings');
+            }
+        } elseif ($request->input('clear_story_image') === '1') {
+            if ($storyImageUrl !== '' && $storyImageUrl !== SettingsRepository::defaultStory()['image_url']) {
+                $this->uploadService->delete($storyImageUrl);
+            }
+            $storyImageUrl = '';
+        }
+
+        $data['about_story_json'] = json_encode([
+            'enabled' => $request->input('story_enabled') === '1',
+            'eyebrow' => trim((string)$request->input('story_eyebrow')),
+            'heading' => trim((string)$request->input('story_heading')),
+            'image_url' => $storyImageUrl,
+            'content' => trim((string)$request->input('story_content')),
+        ], JSON_UNESCAPED_UNICODE);
+
         $updated = $this->repo->update($data);
 
         if ($request->isAjax()) {

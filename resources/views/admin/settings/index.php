@@ -28,6 +28,13 @@ $founder = !empty($settings['founder_json'])
     : $defFounder;
 $founderEnabled = (bool)($founder['enabled'] ?? true);
 $founderImage = (string)($founder['image_url'] ?? '');
+
+$defStory = \App\Repositories\SettingsRepository::defaultStory();
+$story = !empty($settings['about_story_json'])
+    ? (json_decode((string)$settings['about_story_json'], true) ?: $defStory)
+    : $defStory;
+$storyEnabled = (bool)($story['enabled'] ?? true);
+$storyImage = (string)($story['image_url'] ?? $defStory['image_url']);
 ?>
 <div class="card" style="max-width: 800px; padding: 2.25rem;">
     <div style="margin-bottom: 2rem;">
@@ -278,6 +285,66 @@ $founderImage = (string)($founder['image_url'] ?? '');
                     <label class="form-label">Founder's Talk / Video URL</label>
                     <input type="url" name="founder_talk_url" value="<?= e($founder['talk_url'] ?? '') ?>" class="form-input" placeholder="https://youtube.com/...">
                 </div>
+            </div>
+        </div>
+
+        <!-- About Page: Our Story Section -->
+        <div style="padding-top: 1.25rem; border-top: 1px solid var(--color-gray-200); margin-bottom: 2rem;">
+            <div class="flex items-center justify-between gap-4 flex-wrap" style="margin-bottom: 1rem;">
+                <div>
+                    <h4 style="font-size: 1rem; color: var(--color-navy); margin: 0 0 0.2rem 0;">
+                        About Page — Our Story Section
+                    </h4>
+                    <p style="font-size: 0.8125rem; color: #6B7280; margin: 0;">
+                        Story heading, narrative paragraphs, and classroom/team photo shown on the About Us page.
+                    </p>
+                </div>
+                <div style="display: flex; align-items: center; gap: 0.75rem;">
+                    <label for="story-enabled" style="font-size: 0.8125rem; font-weight: 600; color: var(--color-navy); margin: 0;">Section Status:</label>
+                    <select id="story-enabled" name="story_enabled" class="form-input" style="width: auto; padding: 0.35rem 0.75rem; font-size: 0.875rem; font-weight: 600;">
+                        <option value="1" <?= $storyEnabled ? 'selected' : '' ?>>Enabled (Show on About Page)</option>
+                        <option value="0" <?= !$storyEnabled ? 'selected' : '' ?>>Disabled (Hidden)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div style="margin-bottom: 1rem; padding: 1rem; background: #f9fafb; border: 1px dashed var(--color-gray-300); border-radius: 6px;">
+                <label class="form-label">Classroom / Team Photo</label>
+                <div class="flex items-center gap-5" style="margin-top: 0.4rem;">
+                    <div style="width: 110px; height: 72px; background: #fff; border: 1px solid var(--color-gray-200); border-radius: 8px; display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0;">
+                        <?php if ($storyImage !== ''): ?>
+                            <img id="story-preview-img" src="<?= upload_url($storyImage) ?>" alt="Our Story" style="width: 100%; height: 100%; object-fit: cover;">
+                        <?php else: ?>
+                            <span style="font-size: 0.7rem; color: #9CA3AF;">No photo</span>
+                            <img id="story-preview-img" src="" alt="Preview" style="display: none; width: 100%; height: 100%; object-fit: cover;">
+                        <?php endif; ?>
+                    </div>
+                    <div class="flex-1">
+                        <input type="file" name="story_image" accept="image/*" class="form-input" data-preview="story-preview-img">
+                        <?php if ($storyImage !== ''): ?>
+                            <label style="display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 0.45rem; font-size: 0.75rem; color: #B91C1C; cursor: pointer;">
+                                <input type="checkbox" name="clear_story_image" value="1">
+                                Remove current photo
+                            </label>
+                        <?php endif; ?>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4" style="margin-bottom: 0.85rem;">
+                <div>
+                    <label class="form-label">Section Eyebrow</label>
+                    <input type="text" name="story_eyebrow" value="<?= e($story['eyebrow'] ?? $defStory['eyebrow']) ?>" class="form-input" placeholder="OUR STORY">
+                </div>
+                <div>
+                    <label class="form-label">Section Heading</label>
+                    <input type="text" name="story_heading" value="<?= e($story['heading'] ?? $defStory['heading']) ?>" class="form-input" placeholder="Started to close the gap between courses and jobs">
+                </div>
+            </div>
+
+            <div>
+                <label class="form-label">Story Content (Separate paragraphs with a blank line)</label>
+                <textarea name="story_content" rows="6" class="form-input" placeholder="Write your academy story..."><?= e($story['content'] ?? $defStory['content']) ?></textarea>
             </div>
         </div>
 
