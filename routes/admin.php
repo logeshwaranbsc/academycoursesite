@@ -92,6 +92,7 @@ $router->group(['prefix' => '/admin', 'middleware' => [AuthMiddleware::class]], 
 
     // Testimonials
     $router->get('/testimonials', [TestimonialController::class, 'index']);
+    $router->post('/testimonials/summary', [TestimonialController::class, 'saveSummary'], [CsrfMiddleware::class]);
     $router->post('/testimonials', [TestimonialController::class, 'store'], [CsrfMiddleware::class]);
     $router->post('/testimonials/{id}', [TestimonialController::class, 'update'], [CsrfMiddleware::class]);
     $router->put('/testimonials/{id}', [TestimonialController::class, 'update'], [CsrfMiddleware::class]);

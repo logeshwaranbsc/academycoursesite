@@ -1,10 +1,58 @@
 <?php
 /** @var array $pagination */
+/** @var array $reviewsSummary */
 $items = $pagination['data'] ?? [];
 $currentPage = $pagination['current_page'] ?? 1;
 $lastPage = $pagination['last_page'] ?? 1;
+$defRev = \App\Repositories\SettingsRepository::defaultReviewsSummary();
+$revSummary = $reviewsSummary ?? $defRev;
 ?>
 <div>
+    <!-- Google Reviews Summary Card Editor -->
+    <div class="card" style="padding: 1.5rem; margin-bottom: 1.5rem;">
+        <div style="margin-bottom: 1rem;">
+            <h3 style="margin: 0 0 0.25rem 0; font-size: 1.0625rem; color: var(--color-navy);">
+                Google Reviews Section &amp; Summary Card
+            </h3>
+            <p style="margin: 0; font-size: 0.8125rem; color: #6B7280;">
+                Edit the section title and the dark-navy Google rating summary card shown on the home page.
+            </p>
+        </div>
+
+        <form method="POST" action="<?= base_url('admin/testimonials/summary') ?>">
+            <?= csrf_field() ?>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4" style="margin-bottom: 0.85rem;">
+                <div>
+                    <label class="form-label">Section Eyebrow</label>
+                    <input type="text" name="reviews_eyebrow" value="<?= e($revSummary['eyebrow'] ?? $defRev['eyebrow']) ?>" class="form-input" placeholder="REVIEWS">
+                </div>
+                <div>
+                    <label class="form-label">Section Heading</label>
+                    <input type="text" name="reviews_heading" value="<?= e($revSummary['heading'] ?? $defRev['heading']) ?>" class="form-input" placeholder="What learners say on Google">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4" style="margin-bottom: 1rem;">
+                <div>
+                    <label class="form-label">Google Rating</label>
+                    <input type="text" name="reviews_rating" value="<?= e($revSummary['rating'] ?? $defRev['rating']) ?>" class="form-input" placeholder="4.9">
+                </div>
+                <div>
+                    <label class="form-label">Review Count Text</label>
+                    <input type="text" name="reviews_count_text" value="<?= e($revSummary['review_count_text'] ?? $defRev['review_count_text']) ?>" class="form-input" placeholder="Based on 150+ reviews">
+                </div>
+                <div>
+                    <label class="form-label">Google Reviews URL</label>
+                    <input type="url" name="reviews_google_url" value="<?= e($revSummary['google_url'] ?? '') ?>" class="form-input" placeholder="https://g.page/r/...">
+                </div>
+            </div>
+
+            <div class="flex items-center justify-end">
+                <button type="submit" class="btn-primary btn-sm">Save Summary Card</button>
+            </div>
+        </form>
+    </div>
+
     <div class="flex items-center justify-between gap-4 flex-wrap" style="margin-bottom: 1.5rem;">
         <form method="GET" action="<?= base_url('admin/testimonials') ?>" class="flex items-center gap-2">
             <input type="text" name="search" placeholder="Search testimonials..." value="<?= e($search ?? '') ?>" class="form-input" style="width: 250px; padding: 0.4rem 0.75rem;">

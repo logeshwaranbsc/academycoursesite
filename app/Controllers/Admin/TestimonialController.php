@@ -5,6 +5,7 @@ namespace App\Controllers\Admin;
 use App\Core\Request;
 use App\Core\Response;
 use App\Core\View;
+use App\Repositories\SettingsRepository;
 use App\Repositories\TestimonialRepository;
 use App\Services\ImageUploadService;
 use App\Services\ValidationService;
@@ -26,6 +27,10 @@ class TestimonialController
         $search = $request->input('search');
 
         $pagination = $this->repo->paginate($page, 15, $search);
+        $settings = (new SettingsRepository())->get();
+        $reviewsSummary = !empty($settings['reviews_summary_json'])
+            ? (json_decode((string)$settings['reviews_summary_json'], true) ?: SettingsRepository::defaultReviewsSummary())
+            : SettingsRepository::defaultReviewsSummary();
 
         if ($request->isAjax()) {
             return Response::json($pagination);
@@ -33,10 +38,31 @@ class TestimonialController
 
         return new Response(View::render('admin.testimonials.index', [
             'pagination' => $pagination,
+            'reviewsSummary' => $reviewsSummary,
             'search' => $search,
             'title' => 'Testimonials — Digital Teenz Academy Admin',
             'currentNav' => 'testimonials',
         ], 'admin-layout'));
+    }
+
+    public function saveSummary(Request $request): Response
+    {
+        $summaryJson = json_encode([
+            'eyebrow' => trim((string)$request->input('reviews_eyebrow')),
+            'heading' => trim((string)$request->input('reviews_heading')),
+            'rating' => trim((string)$request->input('reviews_rating')),
+            'review_count_text' => trim((string)$request->input('reviews_count_text')),
+            'google_url' => trim((string)$request->input('reviews_google_url')),
+        ], JSON_UNESCAPED_UNICODE);
+
+        $updated = (new SettingsRepository())->update(['reviews_summary_json' => $summaryJson]);
+
+        if ($request->isAjax()) {
+            return Response::json(['success' => true, 'message' => 'Google Reviews summary updated.', 'data' => $updated]);
+        }
+
+        flash('success', 'Google Reviews summary updated.');
+        return Response::redirect('/admin/testimonials');
     }
 
     public function store(Request $request): Response

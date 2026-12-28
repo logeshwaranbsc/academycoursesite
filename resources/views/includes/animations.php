@@ -260,10 +260,11 @@
 
   /* ---------- Testimonial: soft float ---------- */
   function testimonial() {
-    $$('#testimonials article, [class*="testimonial"], [class*="review"]').forEach(el => {
-      const stars = $$('.stars span, svg, [class*="star"]', el);
+    $$('#testimonials article, [class*="testimonial"]').forEach(el => {
+      const stars = $$('.stars span', el);
       if (!stars.length) return;
       gsap.from(stars, { scale: 0, opacity: 0, stagger: .08, duration: .6, ease: 'back.out(2)',
+        clearProps: 'transform,opacity',
         scrollTrigger: { trigger: el, start: 'top 85%', once: true } });
     });
   }
