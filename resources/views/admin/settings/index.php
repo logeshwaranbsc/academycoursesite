@@ -16,6 +16,11 @@ $trustStrip = !empty($settings['trust_strip_json'])
     : \App\Repositories\SettingsRepository::defaultTrustStrip();
 $trustEnabled = (bool)($trustStrip['enabled'] ?? true);
 $trustCards = is_array($trustStrip['cards'] ?? null) ? $trustStrip['cards'] : [];
+
+$reviewsSummary = !empty($settings['reviews_summary_json'])
+    ? (json_decode((string)$settings['reviews_summary_json'], true) ?: \App\Repositories\SettingsRepository::defaultReviewsSummary())
+    : \App\Repositories\SettingsRepository::defaultReviewsSummary();
+$defRev = \App\Repositories\SettingsRepository::defaultReviewsSummary();
 ?>
 <div class="card" style="max-width: 800px; padding: 2.25rem;">
     <div style="margin-bottom: 2rem;">
@@ -149,6 +154,44 @@ $trustCards = is_array($trustStrip['cards'] ?? null) ? $trustStrip['cards'] : []
                         <input type="text" name="trust_card_<?= $i ?>_subtitle" value="<?= e($valSub) ?>" class="form-input" placeholder="<?= e($def['subtitle']) ?>" style="padding: 0.4rem 0.65rem; font-size: 0.8125rem;">
                     </div>
                 <?php endfor; ?>
+            </div>
+        </div>
+
+        <!-- Google Reviews Summary Card -->
+        <div style="padding-top: 1.25rem; border-top: 1px solid var(--color-gray-200); margin-bottom: 2rem;">
+            <div style="margin-bottom: 1rem;">
+                <h4 style="font-size: 1rem; color: var(--color-navy); margin: 0 0 0.2rem 0;">
+                    Google Reviews Section (Summary Card)
+                </h4>
+                <p style="font-size: 0.8125rem; color: #6B7280; margin: 0;">
+                    Controls the heading and dark-navy Google rating summary card shown next to your testimonials.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4" style="margin-bottom: 0.85rem;">
+                <div>
+                    <label class="form-label">Section Eyebrow</label>
+                    <input type="text" name="reviews_eyebrow" value="<?= e($reviewsSummary['eyebrow'] ?? $defRev['eyebrow']) ?>" class="form-input" placeholder="REVIEWS">
+                </div>
+                <div>
+                    <label class="form-label">Section Heading</label>
+                    <input type="text" name="reviews_heading" value="<?= e($reviewsSummary['heading'] ?? $defRev['heading']) ?>" class="form-input" placeholder="What learners say on Google">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div>
+                    <label class="form-label">Google Rating</label>
+                    <input type="text" name="reviews_rating" value="<?= e($reviewsSummary['rating'] ?? $defRev['rating']) ?>" class="form-input" placeholder="4.9">
+                </div>
+                <div>
+                    <label class="form-label">Review Count Text</label>
+                    <input type="text" name="reviews_count_text" value="<?= e($reviewsSummary['review_count_text'] ?? $defRev['review_count_text']) ?>" class="form-input" placeholder="Based on 150+ reviews">
+                </div>
+                <div>
+                    <label class="form-label">Google Reviews URL</label>
+                    <input type="url" name="reviews_google_url" value="<?= e($reviewsSummary['google_url'] ?? '') ?>" class="form-input" placeholder="https://g.page/r/...">
+                </div>
             </div>
         </div>
 

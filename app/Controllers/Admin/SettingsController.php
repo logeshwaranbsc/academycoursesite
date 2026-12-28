@@ -70,6 +70,14 @@ class SettingsController
             'cards' => $cards,
         ], JSON_UNESCAPED_UNICODE);
 
+        $data['reviews_summary_json'] = json_encode([
+            'eyebrow' => trim((string)$request->input('reviews_eyebrow')),
+            'heading' => trim((string)$request->input('reviews_heading')),
+            'rating' => trim((string)$request->input('reviews_rating')),
+            'review_count_text' => trim((string)$request->input('reviews_count_text')),
+            'google_url' => trim((string)$request->input('reviews_google_url')),
+        ], JSON_UNESCAPED_UNICODE);
+
         if (!$validator->validate($data, [
             'academy_name' => 'required|max:255',
             'email' => 'email|max:255',

@@ -28,8 +28,12 @@ class SettingsRepository extends BaseRepository
                 if (is_array($cols) && !in_array('trust_strip_json', $cols, true)) {
                     $this->db()->exec("ALTER TABLE {$this->table} ADD COLUMN trust_strip_json TEXT DEFAULT NULL");
                 }
+                if (is_array($cols) && !in_array('reviews_summary_json', $cols, true)) {
+                    $this->db()->exec("ALTER TABLE {$this->table} ADD COLUMN reviews_summary_json TEXT DEFAULT NULL");
+                }
             } else {
                 $this->db()->exec("ALTER TABLE {$this->table} ADD COLUMN IF NOT EXISTS trust_strip_json TEXT DEFAULT NULL");
+                $this->db()->exec("ALTER TABLE {$this->table} ADD COLUMN IF NOT EXISTS reviews_summary_json TEXT DEFAULT NULL");
             }
         } catch (\Throwable $ignored) {
         }
@@ -46,6 +50,17 @@ class SettingsRepository extends BaseRepository
                 ['show_stars' => false, 'title' => 'Since 2018', 'subtitle' => 'training in Coimbatore'],
                 ['show_stars' => false, 'title' => 'Udyam / MSME reg.', 'subtitle' => 'registered institute'],
             ],
+        ];
+    }
+
+    public static function defaultReviewsSummary(): array
+    {
+        return [
+            'eyebrow' => 'REVIEWS',
+            'heading' => 'What learners say on Google',
+            'rating' => '4.9',
+            'review_count_text' => 'Based on 150+ reviews',
+            'google_url' => '',
         ];
     }
 
@@ -83,7 +98,7 @@ class SettingsRepository extends BaseRepository
 
         $allowed = [
             'academy_name', 'logo_url', 'email', 'phone', 'whatsapp', 'address',
-            'facebook_url', 'instagram_url', 'linkedin_url', 'youtube_url', 'trust_strip_json'
+            'facebook_url', 'instagram_url', 'linkedin_url', 'youtube_url', 'trust_strip_json', 'reviews_summary_json'
         ];
 
         foreach ($allowed as $f) {
@@ -109,15 +124,18 @@ class SettingsRepository extends BaseRepository
             return $stmt->fetch(PDO::FETCH_ASSOC);
         } else {
             // Insert initial row
-            $sql = "INSERT INTO {$this->table} (id, academy_name, email, phone, whatsapp, address, created_at, updated_at)
-                    VALUES (1, 'Digital Teenz Academy', :email, :phone, :whatsapp, :address, NOW(), NOW())
+            $sql = "INSERT INTO {$this->table} (id, academy_name, email, phone, whatsapp, address, trust_strip_json, reviews_summary_json, created_at, updated_at)
+                    VALUES (1, :academy_name, :email, :phone, :whatsapp, :address, :trust_strip_json, :reviews_summary_json, NOW(), NOW())
                     RETURNING *";
             $stmt = $this->db()->prepare($sql);
             $stmt->execute([
-                ':email' => $data['email'] ?? 'info@Digital Teenz Academyacademy.com',
+                ':academy_name' => $data['academy_name'] ?? 'Digital Teenz Academy',
+                ':email' => $data['email'] ?? 'info@digitalteenzacademy.com',
                 ':phone' => $data['phone'] ?? null,
                 ':whatsapp' => $data['whatsapp'] ?? null,
                 ':address' => $data['address'] ?? null,
+                ':trust_strip_json' => $data['trust_strip_json'] ?? null,
+                ':reviews_summary_json' => $data['reviews_summary_json'] ?? null,
             ]);
             return $stmt->fetch(PDO::FETCH_ASSOC);
         }

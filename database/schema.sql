@@ -104,6 +104,7 @@ CREATE TABLE IF NOT EXISTS site_settings (
     linkedin_url    TEXT            DEFAULT NULL,
     youtube_url     TEXT            DEFAULT NULL,
     trust_strip_json TEXT           DEFAULT NULL,
+    reviews_summary_json TEXT       DEFAULT NULL,
     created_at      TIMESTAMPTZ     NOT NULL DEFAULT NOW(),
     updated_at      TIMESTAMPTZ     NOT NULL DEFAULT NOW()
 );
