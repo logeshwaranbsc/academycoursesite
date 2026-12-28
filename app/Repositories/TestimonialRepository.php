@@ -7,6 +7,71 @@ use PDO;
 class TestimonialRepository extends BaseRepository
 {
     protected string $table = 'testimonials';
+    private static bool $seededChecked = false;
+
+    public function __construct()
+    {
+        $this->seedDefaultTestimonialsIfUnused();
+    }
+
+    private function seedDefaultTestimonialsIfUnused(): void
+    {
+        if (self::$seededChecked) {
+            return;
+        }
+        self::$seededChecked = true;
+
+        try {
+            $marker = dirname(__DIR__, 2) . '/storage/.testimonials_seeded';
+            if (file_exists($marker)) {
+                return;
+            }
+
+            $db = $this->db();
+            $count = (int)$db->query("SELECT COUNT(*) FROM {$this->table}")->fetchColumn();
+            if ($count > 0) {
+                @file_put_contents($marker, '1');
+                return;
+            }
+
+            $defaults = [
+                [
+                    'student_name' => 'Karthik Subramanian',
+                    'course' => 'Digital Marketing',
+                    'testimonial' => 'Hands-on training on SEO, Google Ads, and Meta Ads helped me run live campaigns with confidence and land a Performance Marketing role.',
+                    'rating' => 5,
+                    'display_order' => 1,
+                ],
+                [
+                    'student_name' => 'Priya Dharshini',
+                    'course' => 'Performance Marketing & SEO',
+                    'testimonial' => 'Instead of just theory, we built WordPress websites, tracked GA4 conversions, and presented real agency-style campaign reports.',
+                    'rating' => 5,
+                    'display_order' => 2,
+                ],
+                [
+                    'student_name' => 'Arjun Venkatesh',
+                    'course' => 'AI-Integrated Digital Marketing',
+                    'testimonial' => 'The mentors reviewed every ad copy, reel, and keyword strategy we created. I started freelancing for two local brands before completing the internship.',
+                    'rating' => 5,
+                    'display_order' => 3,
+                ],
+            ];
+
+            $stmt = $db->prepare("INSERT INTO {$this->table} (student_name, course, testimonial, rating, status, display_order, created_at, updated_at) VALUES (?, ?, ?, ?, 'active', ?, NOW(), NOW())");
+            foreach ($defaults as $row) {
+                $stmt->execute([
+                    $row['student_name'],
+                    $row['course'],
+                    $row['testimonial'],
+                    $row['rating'],
+                    $row['display_order'],
+                ]);
+            }
+            @file_put_contents($marker, '1');
+        } catch (\Throwable $ignored) {
+        }
+    }
 
     public function getActive(): array
     {
