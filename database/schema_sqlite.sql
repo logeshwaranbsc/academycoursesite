@@ -38,6 +38,7 @@ CREATE TABLE IF NOT EXISTS site_settings (
     youtube_url     TEXT            DEFAULT NULL,
     trust_strip_json TEXT           DEFAULT NULL,
     reviews_summary_json TEXT       DEFAULT NULL,
+    founder_json    TEXT            DEFAULT NULL,
     created_at      DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at      DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP
 );

@@ -13,6 +13,9 @@ use App\Core\View;
     </div>
 </div>
 
+<!-- Founder Section -->
+<?= View::component('founder-note', ['settings' => $settings ?? []]) ?>
+
 <!-- Detailed Narrative -->
 <section class="section" style="background-color: #fff;">
     <div class="container-main">

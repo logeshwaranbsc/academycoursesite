@@ -31,9 +31,13 @@ class SettingsRepository extends BaseRepository
                 if (is_array($cols) && !in_array('reviews_summary_json', $cols, true)) {
                     $this->db()->exec("ALTER TABLE {$this->table} ADD COLUMN reviews_summary_json TEXT DEFAULT NULL");
                 }
+                if (is_array($cols) && !in_array('founder_json', $cols, true)) {
+                    $this->db()->exec("ALTER TABLE {$this->table} ADD COLUMN founder_json TEXT DEFAULT NULL");
+                }
             } else {
                 $this->db()->exec("ALTER TABLE {$this->table} ADD COLUMN IF NOT EXISTS trust_strip_json TEXT DEFAULT NULL");
                 $this->db()->exec("ALTER TABLE {$this->table} ADD COLUMN IF NOT EXISTS reviews_summary_json TEXT DEFAULT NULL");
+                $this->db()->exec("ALTER TABLE {$this->table} ADD COLUMN IF NOT EXISTS founder_json TEXT DEFAULT NULL");
             }
         } catch (\Throwable $ignored) {
         }
@@ -61,6 +65,22 @@ class SettingsRepository extends BaseRepository
             'rating' => '4.9',
             'review_count_text' => 'Based on 150+ reviews',
             'google_url' => '',
+        ];
+    }
+
+    public static function defaultFounder(): array
+    {
+        return [
+            'enabled' => true,
+            'eyebrow' => 'A NOTE FROM OUR FOUNDER',
+            'name' => 'Founder Name',
+            'role' => 'Founder & Lead Trainer · 8+ years in digital marketing · Worked with growth agencies & D2C brands',
+            'image_url' => '',
+            'quote' => 'Digital Teenz exists to replace outdated slides with the exact workflows real agencies use every day—so every learner graduates with real campaigns, real metrics, and real confidence.',
+            'email' => 'founder@digitalteenzacademy.com',
+            'linkedin_url' => '',
+            'talk_url' => '',
+            'bio' => '',
         ];
     }
 
@@ -98,7 +118,7 @@ class SettingsRepository extends BaseRepository
 
         $allowed = [
             'academy_name', 'logo_url', 'email', 'phone', 'whatsapp', 'address',
-            'facebook_url', 'instagram_url', 'linkedin_url', 'youtube_url', 'trust_strip_json', 'reviews_summary_json'
+            'facebook_url', 'instagram_url', 'linkedin_url', 'youtube_url', 'trust_strip_json', 'reviews_summary_json', 'founder_json'
         ];
 
         foreach ($allowed as $f) {
@@ -124,8 +144,8 @@ class SettingsRepository extends BaseRepository
             return $stmt->fetch(PDO::FETCH_ASSOC);
         } else {
             // Insert initial row
-            $sql = "INSERT INTO {$this->table} (id, academy_name, email, phone, whatsapp, address, trust_strip_json, reviews_summary_json, created_at, updated_at)
-                    VALUES (1, :academy_name, :email, :phone, :whatsapp, :address, :trust_strip_json, :reviews_summary_json, NOW(), NOW())
+            $sql = "INSERT INTO {$this->table} (id, academy_name, email, phone, whatsapp, address, trust_strip_json, reviews_summary_json, founder_json, created_at, updated_at)
+                    VALUES (1, :academy_name, :email, :phone, :whatsapp, :address, :trust_strip_json, :reviews_summary_json, :founder_json, NOW(), NOW())
                     RETURNING *";
             $stmt = $this->db()->prepare($sql);
             $stmt->execute([
@@ -136,6 +156,7 @@ class SettingsRepository extends BaseRepository
                 ':address' => $data['address'] ?? null,
                 ':trust_strip_json' => $data['trust_strip_json'] ?? null,
                 ':reviews_summary_json' => $data['reviews_summary_json'] ?? null,
+                ':founder_json' => $data['founder_json'] ?? null,
             ]);
             return $stmt->fetch(PDO::FETCH_ASSOC);
         }

@@ -21,6 +21,13 @@ $reviewsSummary = !empty($settings['reviews_summary_json'])
     ? (json_decode((string)$settings['reviews_summary_json'], true) ?: \App\Repositories\SettingsRepository::defaultReviewsSummary())
     : \App\Repositories\SettingsRepository::defaultReviewsSummary();
 $defRev = \App\Repositories\SettingsRepository::defaultReviewsSummary();
+
+$defFounder = \App\Repositories\SettingsRepository::defaultFounder();
+$founder = !empty($settings['founder_json'])
+    ? (json_decode((string)$settings['founder_json'], true) ?: $defFounder)
+    : $defFounder;
+$founderEnabled = (bool)($founder['enabled'] ?? true);
+$founderImage = (string)($founder['image_url'] ?? '');
 ?>
 <div class="card" style="max-width: 800px; padding: 2.25rem;">
     <div style="margin-bottom: 2rem;">
@@ -191,6 +198,85 @@ $defRev = \App\Repositories\SettingsRepository::defaultReviewsSummary();
                 <div>
                     <label class="form-label">Google Reviews URL</label>
                     <input type="url" name="reviews_google_url" value="<?= e($reviewsSummary['google_url'] ?? '') ?>" class="form-input" placeholder="https://g.page/r/...">
+                </div>
+            </div>
+        </div>
+
+        <!-- About Page: Founder Section -->
+        <div style="padding-top: 1.25rem; border-top: 1px solid var(--color-gray-200); margin-bottom: 2rem;">
+            <div class="flex items-center justify-between gap-4 flex-wrap" style="margin-bottom: 1rem;">
+                <div>
+                    <h4 style="font-size: 1rem; color: var(--color-navy); margin: 0 0 0.2rem 0;">
+                        About Page — Founder Section
+                    </h4>
+                    <p style="font-size: 0.8125rem; color: #6B7280; margin: 0;">
+                        Founder photo, bio, and quote displayed on the About Us page.
+                    </p>
+                </div>
+                <div style="display: flex; align-items: center; gap: 0.75rem;">
+                    <label for="founder-enabled" style="font-size: 0.8125rem; font-weight: 600; color: var(--color-navy); margin: 0;">Section Status:</label>
+                    <select id="founder-enabled" name="founder_enabled" class="form-input" style="width: auto; padding: 0.35rem 0.75rem; font-size: 0.875rem; font-weight: 600;">
+                        <option value="1" <?= $founderEnabled ? 'selected' : '' ?>>Enabled (Show on About Page)</option>
+                        <option value="0" <?= !$founderEnabled ? 'selected' : '' ?>>Disabled (Hidden)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div style="margin-bottom: 1rem; padding: 1rem; background: #f9fafb; border: 1px dashed var(--color-gray-300); border-radius: 6px;">
+                <label class="form-label">Founder Photo</label>
+                <div class="flex items-center gap-5" style="margin-top: 0.4rem;">
+                    <div style="width: 72px; height: 72px; background: #fff; border: 1px solid var(--color-gray-200); border-radius: 8px; display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0;">
+                        <?php if ($founderImage !== ''): ?>
+                            <img id="founder-preview-img" src="<?= upload_url($founderImage) ?>" alt="Founder" style="width: 100%; height: 100%; object-fit: cover;">
+                        <?php else: ?>
+                            <span style="font-size: 0.7rem; color: #9CA3AF;">No photo</span>
+                            <img id="founder-preview-img" src="" alt="Preview" style="display: none; width: 100%; height: 100%; object-fit: cover;">
+                        <?php endif; ?>
+                    </div>
+                    <div class="flex-1">
+                        <input type="file" name="founder_image" accept="image/*" class="form-input" data-preview="founder-preview-img">
+                        <?php if ($founderImage !== ''): ?>
+                            <label style="display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 0.45rem; font-size: 0.75rem; color: #B91C1C; cursor: pointer;">
+                                <input type="checkbox" name="clear_founder_image" value="1">
+                                Remove current founder photo
+                            </label>
+                        <?php endif; ?>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4" style="margin-bottom: 0.85rem;">
+                <div>
+                    <label class="form-label">Section Eyebrow</label>
+                    <input type="text" name="founder_eyebrow" value="<?= e($founder['eyebrow'] ?? $defFounder['eyebrow']) ?>" class="form-input" placeholder="A NOTE FROM OUR FOUNDER">
+                </div>
+                <div>
+                    <label class="form-label">Founder Name</label>
+                    <input type="text" name="founder_name" value="<?= e($founder['name'] ?? $defFounder['name']) ?>" class="form-input" placeholder="e.g. Karthik Raja">
+                </div>
+                <div>
+                    <label class="form-label">Role &amp; Experience Line</label>
+                    <input type="text" name="founder_role" value="<?= e($founder['role'] ?? $defFounder['role']) ?>" class="form-input" placeholder="Founder &amp; Lead Trainer · 8+ years in digital marketing">
+                </div>
+            </div>
+
+            <div style="margin-bottom: 0.85rem;">
+                <label class="form-label">Founder's Note / Quote (2–3 sentences)</label>
+                <textarea name="founder_quote" rows="3" class="form-input" placeholder="Why Digital Teenz exists, and the promise made to every learner..."><?= e($founder['quote'] ?? $defFounder['quote']) ?></textarea>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div>
+                    <label class="form-label">Direct Email</label>
+                    <input type="email" name="founder_email" value="<?= e($founder['email'] ?? $defFounder['email']) ?>" class="form-input" placeholder="founder@yourdomain.com">
+                </div>
+                <div>
+                    <label class="form-label">LinkedIn Profile URL</label>
+                    <input type="url" name="founder_linkedin_url" value="<?= e($founder['linkedin_url'] ?? '') ?>" class="form-input" placeholder="https://linkedin.com/in/...">
+                </div>
+                <div>
+                    <label class="form-label">Founder's Talk / Video URL</label>
+                    <input type="url" name="founder_talk_url" value="<?= e($founder['talk_url'] ?? '') ?>" class="form-input" placeholder="https://youtube.com/...">
                 </div>
             </div>
         </div>

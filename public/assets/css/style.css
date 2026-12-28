@@ -864,6 +864,161 @@ textarea {
   }
 }
 
+/* ── Internship & Who Can Join Section ── */
+.internship-section {
+  background-color: #ffffff;
+  padding: 4.5rem 0;
+  border-top: 1px solid #f1f5f9;
+}
+
+.internship-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3.5rem;
+  align-items: start;
+}
+
+.internship-eyebrow {
+  color: #1d4ed8;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.internship-heading {
+  color: #0b1437;
+  font-family: var(--font-heading);
+  font-size: clamp(1.65rem, 2.8vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0 0 1.25rem 0;
+}
+
+.internship-intro {
+  color: #4b5563;
+  font-size: 0.96875rem;
+  line-height: 1.7;
+  margin: 0 0 1.25rem 0;
+}
+
+.internship-bullets {
+  list-style: disc;
+  padding-left: 1.25rem;
+  margin: 0 0 1.5rem 0;
+  color: #1f2937;
+  font-size: 0.95rem;
+  line-height: 1.75;
+}
+
+.internship-bullets li {
+  margin-bottom: 0.35rem;
+}
+
+.internship-disclaimer {
+  background-color: #f4f6fb;
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  color: #374151;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.eligibility-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin-bottom: 1.25rem;
+}
+
+.eligibility-card {
+  background-color: #f4f6fb;
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  color: #1f2937;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+.eligibility-card strong {
+  color: #0b1437;
+}
+
+.eligibility-note {
+  color: #4b5563;
+  font-size: 0.875rem;
+  line-height: 1.65;
+  margin: 0;
+}
+
+@media (max-width: 960px) {
+  .internship-section {
+    padding: 3.25rem 0;
+  }
+
+  .internship-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+}
+
+/* ── Founder Note Section ── */
+.founder-section {
+  background-color: #f4f6fb;
+  padding: 4.5rem 0;
+  border-top: 1px solid #e5e7eb;
+}
+
+.founder-grid {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: 3.5rem;
+  align-items: center;
+}
+
+.founder-photo-wrap {
+  width: 100%;
+  max-width: 320px;
+}
+
+.founder-photo {
+  width: 100%;
+  aspect-ratio: 4 / 4.6;
+  object-fit: cover;
+  border-radius: 16px;
+  display: block;
+  box-shadow: 0 12px 32px rgba(11, 20, 55, 0.08);
+}
+
+.founder-photo-placeholder {
+  width: 100%;
+  aspect-ratio: 4 / 4.6;
+  border-radius: 16px;
+  background-color: #e6eaf5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #4b5563;
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+@media (max-width: 860px) {
+  .founder-section {
+    padding: 3.25rem 0;
+  }
+
+  .founder-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .founder-photo-wrap {
+    max-width: 280px;
+  }
+}
+
 /* ── Admin Layout ── */
 .admin-wrapper {
   display: flex;

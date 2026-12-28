@@ -108,6 +108,40 @@ class SettingsController
             }
         }
 
+        $currentFounder = !empty($current['founder_json'])
+            ? (json_decode((string)$current['founder_json'], true) ?: SettingsRepository::defaultFounder())
+            : SettingsRepository::defaultFounder();
+        $founderImageUrl = (string)($currentFounder['image_url'] ?? '');
+
+        if ($request->hasFile('founder_image')) {
+            try {
+                $founderImageUrl = $this->uploadService->replace($request->file('founder_image'), 'settings', $founderImageUrl ?: null);
+            } catch (\Exception $e) {
+                if ($request->isAjax()) {
+                    return Response::json(['error' => $e->getMessage()], 422);
+                }
+                flash('error', $e->getMessage(), 'error');
+                return Response::redirect('/admin/settings');
+            }
+        } elseif ($request->input('clear_founder_image') === '1') {
+            if ($founderImageUrl !== '') {
+                $this->uploadService->delete($founderImageUrl);
+            }
+            $founderImageUrl = '';
+        }
+
+        $data['founder_json'] = json_encode([
+            'enabled' => $request->input('founder_enabled') === '1',
+            'eyebrow' => trim((string)$request->input('founder_eyebrow')),
+            'name' => trim((string)$request->input('founder_name')),
+            'role' => trim((string)$request->input('founder_role')),
+            'image_url' => $founderImageUrl,
+            'quote' => trim((string)$request->input('founder_quote')),
+            'email' => trim((string)$request->input('founder_email')),
+            'linkedin_url' => trim((string)$request->input('founder_linkedin_url')),
+            'talk_url' => trim((string)$request->input('founder_talk_url')),
+        ], JSON_UNESCAPED_UNICODE);
+
         $updated = $this->repo->update($data);
 
         if ($request->isAjax()) {
